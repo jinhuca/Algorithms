@@ -6,13 +6,13 @@ module;
 // `cursor` at the fill slot, compares across the tail, one swap per pass, and marks
 // each prefix position settled.
 
-export module sa.simple_sorts.selection;
+export module algorithms.sort.simple_sorts.selection;
 
 import std;
-import sa.seq;
-import sa.trace;
+import algorithms.sort.seq;
+import algorithms.sort.trace;
 
-export namespace sa {
+export namespace algorithms::sort {
   template <typename R, typename Compare = less>
     requires sortable<R, Compare>
   void selection_sort(R& data, Compare cmp = {}, const tracer& trace = ignore) {
@@ -33,4 +33,4 @@ export namespace sa {
     }
     if(n > 0) trace({.kind = evt::mark_sorted, .i = n - 1, .line = 5});
   }
-}  // namespace sa
+}  // namespace algorithms::sort

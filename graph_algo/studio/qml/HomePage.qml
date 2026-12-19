@@ -108,8 +108,10 @@ Item {
             Layout.bottomMargin: 8
         }
 
-        RowLayout {
-            spacing: 24
+        GridLayout {
+            columns: 4
+            rowSpacing: 24
+            columnSpacing: 24
             Layout.alignment: Qt.AlignHCenter
 
             EntryCard {

@@ -14,10 +14,10 @@
 #include <ga/graph/graph.hpp>
 
 // QML-facing controller: owns the display graph (vertices with labels/positions
-// + weighted edges), runs a ga::core algorithm with a recording tracer, folds
-// the emitted ga::step stream into one visual snapshot per step, and exposes a
+// + weighted edges), runs a algorithms::graph::core algorithm with a recording tracer, folds
+// the emitted algorithms::graph::step stream into one visual snapshot per step, and exposes a
 // playback cursor the QML canvas binds to. See ../ARCHITECTURE.md.
-namespace ga::studio {
+namespace algorithms::graph::studio {
 
 class VisualizerController : public QObject {
     Q_OBJECT
@@ -181,7 +181,7 @@ private:
     struct Snap {
         std::vector<int> vstate;
         std::vector<double> dist;             // NaN = no distance shown
-        std::vector<ga::vertex> parent;       // for the result-tree edges
+        std::vector<algorithms::graph::vertex> parent;       // for the result-tree edges
         // Explicitly accumulated tree edges (from tree_edge events). MST (Kruskal)
         // accepts a FOREST that a single parent[] array can't always represent
         // (it merges two interior components), so the tree render unions this list
@@ -193,7 +193,7 @@ private:
 
     // `directed` lets the caller force an undirected graph (MST is undefined on a
     // digraph, so Kruskal/Prim always build undirected regardless of m_directed).
-    ga::graph<double> buildGraph(bool directed) const;
+    algorithms::graph::graph<double> buildGraph(bool directed) const;
     void resetRun();
     void fdIterate(int pinned, double temp);        // one force-directed pass
     bool labelInUse(const QString& label, int exceptId) const;
@@ -222,4 +222,4 @@ private:
     QString m_pathSummary;
 };
 
-}  // namespace ga::studio
+}  // namespace algorithms::graph::studio

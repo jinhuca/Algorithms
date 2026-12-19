@@ -44,7 +44,7 @@
 #include "../seq/seq.hpp"
 #include "../seq/trace.hpp"
 
-namespace sa {
+namespace algorithms::sort {
   template <typename R, typename Compare = less>
     requires sortable<R, Compare>
   void bubble_sort(R& data, Compare cmp = {}, const tracer& trace = ignore) {
@@ -66,4 +66,4 @@ namespace sa {
     }
     if(n > 0) trace({.kind = evt::mark_sorted, .i = 0, .line = 4});
   }
-}  // namespace sa
+}  // namespace algorithms::sort

@@ -30,25 +30,25 @@ static int failures = 0;
 // Every algorithm, under one name, so each case runs across all eight. `sequential`
 // searches don't need sorted input; the rest assume the array is sorted by the cmp.
 using SearchFn =
-    std::function<se::index(const std::vector<double>&, const double&,
-                            std::less<double>, const se::tracer&)>;
+    std::function<algorithms::search::index(const std::vector<double>&, const double&,
+                            std::less<double>, const algorithms::search::tracer&)>;
 struct NamedSearch { const char* name; SearchFn fn; bool sequential; };
 
 static std::vector<NamedSearch> all_searches() {
     return {
-        {"linear",        [](auto& a, auto& t, auto c, auto& tr) { return se::linear_search(a, t, c, tr); },        true},
-        {"sentinel",      [](auto& a, auto& t, auto c, auto& tr) { return se::sentinel_search(a, t, c, tr); },      true},
-        {"binary",        [](auto& a, auto& t, auto c, auto& tr) { return se::binary_search(a, t, c, tr); },        false},
-        {"ternary",       [](auto& a, auto& t, auto c, auto& tr) { return se::ternary_search(a, t, c, tr); },       false},
-        {"jump",          [](auto& a, auto& t, auto c, auto& tr) { return se::jump_search(a, t, c, tr); },          false},
-        {"exponential",   [](auto& a, auto& t, auto c, auto& tr) { return se::exponential_search(a, t, c, tr); },   false},
-        {"interpolation", [](auto& a, auto& t, auto c, auto& tr) { return se::interpolation_search(a, t, c, tr); }, false},
-        {"fibonacci",     [](auto& a, auto& t, auto c, auto& tr) { return se::fibonacci_search(a, t, c, tr); },     false},
+        {"linear",        [](auto& a, auto& t, auto c, auto& tr) { return algorithms::search::linear_search(a, t, c, tr); },        true},
+        {"sentinel",      [](auto& a, auto& t, auto c, auto& tr) { return algorithms::search::sentinel_search(a, t, c, tr); },      true},
+        {"binary",        [](auto& a, auto& t, auto c, auto& tr) { return algorithms::search::binary_search(a, t, c, tr); },        false},
+        {"ternary",       [](auto& a, auto& t, auto c, auto& tr) { return algorithms::search::ternary_search(a, t, c, tr); },       false},
+        {"jump",          [](auto& a, auto& t, auto c, auto& tr) { return algorithms::search::jump_search(a, t, c, tr); },          false},
+        {"exponential",   [](auto& a, auto& t, auto c, auto& tr) { return algorithms::search::exponential_search(a, t, c, tr); },   false},
+        {"interpolation", [](auto& a, auto& t, auto c, auto& tr) { return algorithms::search::interpolation_search(a, t, c, tr); }, false},
+        {"fibonacci",     [](auto& a, auto& t, auto c, auto& tr) { return algorithms::search::fibonacci_search(a, t, c, tr); },     false},
     };
 }
 
 int main() {
-    using namespace se;
+    using namespace algorithms::search;
     auto no_trace = tracer(ignore);
 
     // Sorted inputs exercising the tricky cases: duplicates, negatives, single, empty,
@@ -132,8 +132,8 @@ int main() {
 
     // --- concept checks: a vector is both searchable and sorted_searchable;
     //     orderable accepts int/string (the default-comparator element case) ---
-    static_assert(se::searchable<std::vector<int>> && se::sorted_searchable<std::vector<int>>);
-    static_assert(se::orderable<int> && se::orderable<std::string>);
+    static_assert(algorithms::search::searchable<std::vector<int>> && algorithms::search::sorted_searchable<std::vector<int>>);
+    static_assert(algorithms::search::orderable<int> && algorithms::search::orderable<std::string>);
 
     if (failures == 0) std::printf("OK: all search core checks passed\n");
     return failures == 0 ? 0 : 1;

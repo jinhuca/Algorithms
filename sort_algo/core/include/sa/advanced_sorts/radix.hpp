@@ -48,7 +48,7 @@
 #include "../seq/seq.hpp"
 #include "../seq/trace.hpp"
 
-namespace sa {
+namespace algorithms::sort {
   // Map an element to a 64-bit key whose unsigned order matches the value's natural
   // order — for unsigned, signed (flip sign bit) and floating (IEEE bit transform).
   template <typename T>
@@ -108,4 +108,4 @@ namespace sa {
     for(std::size_t i = 0; i < n; ++i) out[i] = a[i];    // copy the sorted working copy back into the range
     trace({.kind = evt::mark_sorted, .i = 0, .line = 1});
   }
-}  // namespace sa
+}  // namespace algorithms::sort

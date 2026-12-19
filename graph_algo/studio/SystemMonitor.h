@@ -11,7 +11,7 @@
 // QML sparklines can advance even when a value is unchanged. Intentionally tiny
 // compared to the Crystal_Qt telemetry app (no PDH/WMI/COM) — all Win32, only the
 // psapi link added. Set `active` (e.g. bound to page visibility) to start/stop.
-namespace ga::studio {
+namespace algorithms::graph::studio {
 
 class SystemMonitor : public QObject {
     Q_OBJECT
@@ -67,4 +67,4 @@ private:
     void* m_pdhGpu = nullptr;          // PDH_HCOUNTER ( \GPU Engine(*)\Utilization Percentage )
 };
 
-}  // namespace ga::studio
+}  // namespace algorithms::graph::studio

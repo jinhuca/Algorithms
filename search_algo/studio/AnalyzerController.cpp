@@ -18,7 +18,7 @@
 #include <se/sorted_searches/interpolation.hpp>
 #include <se/sorted_searches/fibonacci.hpp>
 
-namespace se::studio {
+namespace algorithms::search::studio {
 
 AnalyzerController::AnalyzerController(QObject* parent) : QObject(parent) {
     // Coalesce resultsChanged (which drives the chart) to a few times a second.
@@ -36,36 +36,36 @@ AnalyzerController::~AnalyzerController() {
 
 std::vector<double> AnalyzerController::buildArray(const QString& dist, int n, quint64 seed) {
     const std::size_t sz = static_cast<std::size_t>(n);
-    if (dist == QStringLiteral("Random"))     return se::gen::random_sorted(sz, seed);
-    if (dist == QStringLiteral("Few unique")) return se::gen::few_unique_sorted(sz, 5, seed);
-    if (dist == QStringLiteral("Gaussian"))   return se::gen::gaussian_sorted(sz, seed);
-    return se::gen::sorted(sz);
+    if (dist == QStringLiteral("Random"))     return algorithms::search::gen::random_sorted(sz, seed);
+    if (dist == QStringLiteral("Few unique")) return algorithms::search::gen::few_unique_sorted(sz, 5, seed);
+    if (dist == QStringLiteral("Gaussian"))   return algorithms::search::gen::gaussian_sorted(sz, seed);
+    return algorithms::search::gen::sorted(sz);
 }
 
 std::size_t AnalyzerController::runSearch(const QString& algo, const std::vector<double>& data,
                                           double target) {
-    if (algo == QStringLiteral("Linear"))             return se::linear_search(data, target);
-    if (algo == QStringLiteral("Sentinel"))           return se::sentinel_search(data, target);
-    if (algo == QStringLiteral("Ternary"))            return se::ternary_search(data, target);
-    if (algo == QStringLiteral("Jump"))               return se::jump_search(data, target);
-    if (algo == QStringLiteral("Exponential"))        return se::exponential_search(data, target);
-    if (algo == QStringLiteral("Interpolation"))      return se::interpolation_search(data, target);
-    if (algo == QStringLiteral("Fibonacci"))          return se::fibonacci_search(data, target);
-    return se::binary_search(data, target);
+    if (algo == QStringLiteral("Linear"))             return algorithms::search::linear_search(data, target);
+    if (algo == QStringLiteral("Sentinel"))           return algorithms::search::sentinel_search(data, target);
+    if (algo == QStringLiteral("Ternary"))            return algorithms::search::ternary_search(data, target);
+    if (algo == QStringLiteral("Jump"))               return algorithms::search::jump_search(data, target);
+    if (algo == QStringLiteral("Exponential"))        return algorithms::search::exponential_search(data, target);
+    if (algo == QStringLiteral("Interpolation"))      return algorithms::search::interpolation_search(data, target);
+    if (algo == QStringLiteral("Fibonacci"))          return algorithms::search::fibonacci_search(data, target);
+    return algorithms::search::binary_search(data, target);
 }
 
 std::size_t AnalyzerController::countProbes(const QString& algo, const std::vector<double>& data,
                                             double target) {
-    se::bench::counters c;
-    auto tr = se::bench::count_into(c);
-    if (algo == QStringLiteral("Linear"))             se::linear_search(data, target, se::less{}, tr);
-    else if (algo == QStringLiteral("Sentinel"))      se::sentinel_search(data, target, se::less{}, tr);
-    else if (algo == QStringLiteral("Ternary"))       se::ternary_search(data, target, se::less{}, tr);
-    else if (algo == QStringLiteral("Jump"))          se::jump_search(data, target, se::less{}, tr);
-    else if (algo == QStringLiteral("Exponential"))   se::exponential_search(data, target, se::less{}, tr);
-    else if (algo == QStringLiteral("Interpolation")) se::interpolation_search(data, target, se::less{}, tr);
-    else if (algo == QStringLiteral("Fibonacci"))     se::fibonacci_search(data, target, se::less{}, tr);
-    else                                              se::binary_search(data, target, se::less{}, tr);
+    algorithms::search::bench::counters c;
+    auto tr = algorithms::search::bench::count_into(c);
+    if (algo == QStringLiteral("Linear"))             algorithms::search::linear_search(data, target, algorithms::search::less{}, tr);
+    else if (algo == QStringLiteral("Sentinel"))      algorithms::search::sentinel_search(data, target, algorithms::search::less{}, tr);
+    else if (algo == QStringLiteral("Ternary"))       algorithms::search::ternary_search(data, target, algorithms::search::less{}, tr);
+    else if (algo == QStringLiteral("Jump"))          algorithms::search::jump_search(data, target, algorithms::search::less{}, tr);
+    else if (algo == QStringLiteral("Exponential"))   algorithms::search::exponential_search(data, target, algorithms::search::less{}, tr);
+    else if (algo == QStringLiteral("Interpolation")) algorithms::search::interpolation_search(data, target, algorithms::search::less{}, tr);
+    else if (algo == QStringLiteral("Fibonacci"))     algorithms::search::fibonacci_search(data, target, algorithms::search::less{}, tr);
+    else                                              algorithms::search::binary_search(data, target, algorithms::search::less{}, tr);
     return c.probe;
 }
 
@@ -122,17 +122,17 @@ void AnalyzerController::run(const QVariantMap& config) {
             // measurement honest (no single branch-predicted path).
             std::vector<double> targets;
             if (targetMode == QStringLiteral("Absent")) {
-                targets.push_back(se::gen::missing_target(base));
+                targets.push_back(algorithms::search::gen::missing_target(base));
             } else {
                 for (int k = 0; k < 16; ++k)
-                    targets.push_back(se::gen::present_target(base, k / 15.0));
+                    targets.push_back(algorithms::search::gen::present_target(base, k / 15.0));
             }
             // Representative target for the deterministic probe count.
             const double repTarget = (targetMode == QStringLiteral("Absent"))
-                ? se::gen::missing_target(base)
+                ? algorithms::search::gen::missing_target(base)
                 : (targetMode == QStringLiteral("Present: random")
-                       ? se::gen::present_target(base, 0.37)
-                       : se::gen::present_target(base, 0.5));
+                       ? algorithms::search::gen::present_target(base, 0.37)
+                       : algorithms::search::gen::present_target(base, 0.5));
 
             // Inner loop count: keep total element-touches per timed iteration roughly
             // constant across N so ns/search is stable (linear touches ~n, binary ~log n).
@@ -145,11 +145,11 @@ void AnalyzerController::run(const QVariantMap& config) {
                 const std::size_t probes = countProbes(algo, base, repTarget);
 
                 const std::size_t T = targets.size();
-                auto r = se::bench::time_it([&] {
+                auto r = algorithms::search::bench::time_it([&] {
                     std::size_t acc = 0;
                     for (std::size_t k = 0; k < loop; ++k)
                         acc += runSearch(algo, base, targets[k % T]);
-                    se::bench::do_not_optimize(acc);
+                    algorithms::search::bench::do_not_optimize(acc);
                 }, reps, 1);
                 const double nsPerSearch = loop > 0 ? r.median_ms * 1.0e6 / static_cast<double>(loop) : -1.0;
 
@@ -213,4 +213,4 @@ bool AnalyzerController::exportCsv(const QUrl& url) const {
     return true;
 }
 
-}  // namespace se::studio
+}  // namespace algorithms::search::studio

@@ -8,13 +8,13 @@ module;
 // the shortest-path tree, and `ok` is set false if a negative cycle is reachable
 // (the distances are then not well-defined). Emits a `message` per round plus
 // examine / relax / skip edge steps, so a visualizer can show the relaxation.
-export module ga.short_paths.bellman_ford;
+export module algorithms.graph.short_paths.bellman_ford;
 
 import std;
-import ga.graph;
-import ga.trace;
+import algorithms.graph.graph;
+import algorithms.graph.trace;
 
-export namespace ga {
+export namespace algorithms::graph {
   template <graph_like G>
   std::vector<weight_t<G>> bellman_ford(const G& g, vertex src,
     std::vector<vertex>* parent = nullptr, bool* ok = nullptr,
@@ -65,4 +65,4 @@ export namespace ga {
     if(ok) *ok = !negative;
     return dist;
   }
-}  // namespace ga
+}  // namespace algorithms::graph

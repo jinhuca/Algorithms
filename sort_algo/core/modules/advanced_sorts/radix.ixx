@@ -10,13 +10,13 @@ module;
 // not in-place, and does ZERO comparisons — a useful contrast in the Analyzer. Emits
 // `read` while keying and `overwrite` as each distribution pass rewrites the array.
 
-export module sa.advanced_sorts.radix;
+export module algorithms.sort.advanced_sorts.radix;
 
 import std;
-import sa.seq;
-import sa.trace;
+import algorithms.sort.seq;
+import algorithms.sort.trace;
 
-export namespace sa {
+export namespace algorithms::sort {
   // Map an element to a 64-bit key whose unsigned order matches the value's natural
   // order — for unsigned, signed (flip sign bit) and floating (IEEE bit transform).
   template <typename T>
@@ -76,4 +76,4 @@ export namespace sa {
     for(std::size_t i = 0; i < n; ++i) out[i] = a[i];    // copy the sorted working copy back into the range
     trace({.kind = evt::mark_sorted, .i = 0, .line = 1});
   }
-}  // namespace sa
+}  // namespace algorithms::sort

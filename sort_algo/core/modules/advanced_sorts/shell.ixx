@@ -9,13 +9,13 @@ module;
 // neighbour, and `overwrite` steps for each shift — so the visualizer shows the
 // gapped passes tightening.
 
-export module sa.advanced_sorts.shell;
+export module algorithms.sort.advanced_sorts.shell;
 
 import std;
-import sa.seq;
-import sa.trace;
+import algorithms.sort.seq;
+import algorithms.sort.trace;
 
-export namespace sa {
+export namespace algorithms::sort {
   template <typename R, typename Compare = less>
     requires sortable<R, Compare>
   void shell_sort(R& data, Compare cmp = {}, const tracer& trace = ignore) {
@@ -52,4 +52,4 @@ export namespace sa {
     }
     trace({.kind = evt::mark_sorted, .i = 0, .line = 0});
   }
-}  // namespace sa
+}  // namespace algorithms::sort

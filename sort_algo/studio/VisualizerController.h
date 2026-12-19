@@ -12,7 +12,7 @@
 
 #include <sa/seq/trace.hpp>
 
-namespace sa::studio {
+namespace algorithms::sort::studio {
 
 // Per-bar model backing the Visualizer canvas: one row per array element, carrying
 // its current value (bar height) and its playback state (idle / comparing / swapping
@@ -77,9 +77,9 @@ private:
     double m_max = 1.0;
 };
 
-// QML-facing controller for the Sort Visualizer. Generates an array (via sa::gen),
-// records the chosen sort's trace (a std::vector<sa::step>) by running the real
-// sa::core algorithm with a recording tracer, and replays that timeline — forward,
+// QML-facing controller for the Sort Visualizer. Generates an array (via algorithms::sort::gen),
+// records the chosen sort's trace (a std::vector<algorithms::sort::step>) by running the real
+// algorithms::sort::core algorithm with a recording tracer, and replays that timeline — forward,
 // backward, seek — mapping each step to per-bar visual state. Running = replaying a
 // precomputed trace, so stepping backward is trivial (same idea as the graph
 // studio's VisualizerController).
@@ -201,7 +201,7 @@ private:
 
     std::vector<double> m_initial;    // the generated (pre-sort) array
     std::vector<double> m_current;    // values at the current cursor
-    std::vector<sa::step> m_steps;    // recorded timeline
+    std::vector<algorithms::sort::step> m_steps;    // recorded timeline
     int m_cursor = -1;                // -1 = before the first step
     int m_comparisons = 0, m_swaps = 0, m_writes = 0;
     QString m_note;
@@ -211,4 +211,4 @@ private:
     bool m_descending = false;        // sort order (comparison sorts); radix stays ascending
 };
 
-}  // namespace sa::studio
+}  // namespace algorithms::sort::studio

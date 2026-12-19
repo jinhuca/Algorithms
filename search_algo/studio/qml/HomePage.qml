@@ -22,8 +22,8 @@ Item {
         property string blurb: ""
         signal activated()
 
-        implicitWidth: 320
-        implicitHeight: 230
+        implicitWidth: 300
+        implicitHeight: 220
         radius: 12
         color: cardArea.containsMouse ? Theme.button : Theme.panelBg
         border.width: cardArea.containsMouse ? 2 : 1
@@ -93,7 +93,7 @@ Item {
         }
 
         GridLayout {
-            columns: 3
+            columns: 4
             rowSpacing: 24
             columnSpacing: 24
             Layout.alignment: Qt.AlignHCenter

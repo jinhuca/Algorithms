@@ -47,7 +47,7 @@
 #include "../graph/graph.hpp"
 #include "../graph/trace.hpp"
 
-namespace ga {
+namespace algorithms::graph {
   template <graph_like G>
   std::vector<weight_t<G>> bellman_ford(const G& g, vertex src,
     std::vector<vertex>* parent = nullptr, bool* ok = nullptr,
@@ -98,4 +98,4 @@ namespace ga {
     if(ok) *ok = !negative;
     return dist;
   }
-}  // namespace ga
+}  // namespace algorithms::graph

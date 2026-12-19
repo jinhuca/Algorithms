@@ -13,7 +13,7 @@
 #  error "se core requires a C++20 compiler (GCC >= 11)."
 #endif
 
-// se::trace — the instrumentation hook that connects the search algorithms to a
+// algorithms::search::trace — the instrumentation hook that connects the search algorithms to a
 // visualizer, mirroring sa::trace / ga::trace.
 //
 // Every algorithm takes an optional `tracer` callback and emits a `step` at each
@@ -50,7 +50,7 @@
 #include <vector>
 #include "seq.hpp"
 
-namespace se {
+namespace algorithms::search {
   enum class evt {
     probe,          // examining a[i] — comparing a[i] against the target
     lo_bound,       // the search window's lower bound moved to i (sorted searches)
@@ -85,4 +85,4 @@ namespace se {
     if constexpr(std::is_arithmetic_v<T>) return static_cast<double>(x);
     else return 0.0;
   }
-}  // namespace se
+}  // namespace algorithms::search

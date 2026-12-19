@@ -13,7 +13,7 @@
 #  error "sa core requires a C++20 compiler (GCC >= 11)."
 #endif
 
-// sa::gen — synthetic array generators for benchmarking + demos (Qt-free), the
+// algorithms::sort::gen — synthetic array generators for benchmarking + demos (Qt-free), the
 // sort-algo analogue of ga::gen. Every generator is deterministic for a fixed
 // seed, so benchmark runs are reproducible and comparable across machines. They
 // build a std::vector<double> (bar heights) and emit no trace — generation is the
@@ -45,7 +45,7 @@
 #include <utility>
 #include <vector>
 
-namespace sa {
+namespace algorithms::sort {
   namespace gen {
     using rng_t = std::mt19937_64;
 
@@ -123,4 +123,4 @@ namespace sa {
       return v;
     }
   }  // namespace gen
-}  // namespace sa
+}  // namespace algorithms::sort

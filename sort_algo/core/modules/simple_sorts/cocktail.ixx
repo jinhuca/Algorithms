@@ -6,13 +6,13 @@ module;
 // reach home far faster than in plain bubble sort. Stable, in-place, O(n²), with the
 // same no-swap early exit. Emits compares, swaps, and marks both settling ends.
 
-export module sa.simple_sorts.cocktail;
+export module algorithms.sort.simple_sorts.cocktail;
 
 import std;
-import sa.seq;
-import sa.trace;
+import algorithms.sort.seq;
+import algorithms.sort.trace;
 
-export namespace sa {
+export namespace algorithms::sort {
   template <typename R, typename Compare = less>
     requires sortable<R, Compare>
   void cocktail_sort(R& data, Compare cmp = {}, const tracer& trace = ignore) {
@@ -54,4 +54,4 @@ export namespace sa {
     }
     for(std::size_t k = lo; k <= hi && hi < n; ++k) trace({.kind = evt::mark_sorted, .i = k, .line = 0});
   }
-}  // namespace sa
+}  // namespace algorithms::sort

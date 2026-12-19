@@ -1,10 +1,10 @@
-// Global operator new/delete override that feeds ga::bench::mem's thread-local
+// Global operator new/delete override that feeds algorithms::graph::bench::mem's thread-local
 // peak-heap counters, so the Analyzer can report an algorithm's peak memory use
 // alongside its timing. Linking this TU into the executable is what "turns on"
-// ga::bench::mem (it's a no-op API otherwise).
+// algorithms::graph::bench::mem (it's a no-op API otherwise).
 //
 // Design notes:
-//  * Tracking is gated on ga::bench::mem::tracking (thread-local), which the
+//  * Tracking is gated on algorithms::graph::bench::mem::tracking (thread-local), which the
 //    Analyzer sets true only around one untimed measuring run on its worker
 //    thread. When false (everywhere else, always), this adds just a malloc + a
 //    thread-local bool check — negligible for the rest of the app.
@@ -32,12 +32,12 @@
 namespace {
     inline void* ga_alloc(std::size_t n) {
         void* p = std::malloc(n ? n : 1);
-        if (p && ga::bench::mem::tracking) ga::bench::mem::on_alloc(GA_USABLE(p));
+        if (p && algorithms::graph::bench::mem::tracking) algorithms::graph::bench::mem::on_alloc(GA_USABLE(p));
         return p;
     }
     inline void ga_free(void* p) noexcept {
         if (!p) return;
-        if (ga::bench::mem::tracking) ga::bench::mem::on_free(GA_USABLE(p));
+        if (algorithms::graph::bench::mem::tracking) algorithms::graph::bench::mem::on_free(GA_USABLE(p));
         std::free(p);
     }
 }  // namespace

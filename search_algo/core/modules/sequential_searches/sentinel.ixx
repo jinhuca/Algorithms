@@ -7,13 +7,13 @@ module;
 // keep the input immutable (and the core allocation-explicit), the guard is appended
 // to a local copy; a stop at a real index [0, n) is a find, a stop on the guard means
 // the target is absent.
-export module se.sequential_searches.sentinel;
+export module algorithms.search.sequential_searches.sentinel;
 
 import std;
-import se.seq;
-import se.trace;
+import algorithms.search.seq;
+import algorithms.search.trace;
 
-export namespace se {
+export namespace algorithms::search {
   template <searchable R, typename Compare = less>
   index sentinel_search(const R& data, const std::ranges::range_value_t<R>& target,
     Compare cmp = {}, const tracer& trace = ignore) {
@@ -38,4 +38,4 @@ export namespace se {
     trace({.kind = evt::not_found, .line = 4});
     return nil;
   }
-}  // namespace se
+}  // namespace algorithms::search

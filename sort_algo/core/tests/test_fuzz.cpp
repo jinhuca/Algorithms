@@ -56,31 +56,31 @@ int main() {
 
     // Ascending (default comparator) — all ten algorithms.
     const std::vector<Named> algos = {
-        {"bubble",    [](V& a) { sa::bubble_sort(a); }},
-        {"selection", [](V& a) { sa::selection_sort(a); }},
-        {"insertion", [](V& a) { sa::insertion_sort(a); }},
-        {"cocktail",  [](V& a) { sa::cocktail_sort(a); }},
-        {"cycle",     [](V& a) { sa::cycle_sort(a); }},
-        {"merge",     [](V& a) { sa::merge_sort(a); }},
-        {"quick",     [](V& a) { sa::quick_sort(a); }},
-        {"heap",      [](V& a) { sa::heap_sort(a); }},
-        {"shell",     [](V& a) { sa::shell_sort(a); }},
-        {"radix",     [](V& a) { sa::radix_sort(a); }},
-        {"counting",  [](V& a) { sa::counting_sort(a); }},
-        {"bucket",    [](V& a) { sa::bucket_sort(a); }},
+        {"bubble",    [](V& a) { algorithms::sort::bubble_sort(a); }},
+        {"selection", [](V& a) { algorithms::sort::selection_sort(a); }},
+        {"insertion", [](V& a) { algorithms::sort::insertion_sort(a); }},
+        {"cocktail",  [](V& a) { algorithms::sort::cocktail_sort(a); }},
+        {"cycle",     [](V& a) { algorithms::sort::cycle_sort(a); }},
+        {"merge",     [](V& a) { algorithms::sort::merge_sort(a); }},
+        {"quick",     [](V& a) { algorithms::sort::quick_sort(a); }},
+        {"heap",      [](V& a) { algorithms::sort::heap_sort(a); }},
+        {"shell",     [](V& a) { algorithms::sort::shell_sort(a); }},
+        {"radix",     [](V& a) { algorithms::sort::radix_sort(a); }},
+        {"counting",  [](V& a) { algorithms::sort::counting_sort(a); }},
+        {"bucket",    [](V& a) { algorithms::sort::bucket_sort(a); }},
     };
     // Descending (std::greater) — comparison sorts only (radix is ascending-only).
     struct NamedG { const char* name; std::function<void(V&)> desc; };
     const std::vector<NamedG> algosDesc = {
-        {"bubble",    [](V& a) { sa::bubble_sort(a, std::greater<double>{}); }},
-        {"selection", [](V& a) { sa::selection_sort(a, std::greater<double>{}); }},
-        {"insertion", [](V& a) { sa::insertion_sort(a, std::greater<double>{}); }},
-        {"cocktail",  [](V& a) { sa::cocktail_sort(a, std::greater<double>{}); }},
-        {"cycle",     [](V& a) { sa::cycle_sort(a, std::greater<double>{}); }},
-        {"merge",     [](V& a) { sa::merge_sort(a, std::greater<double>{}); }},
-        {"quick",     [](V& a) { sa::quick_sort(a, std::greater<double>{}); }},
-        {"heap",      [](V& a) { sa::heap_sort(a, std::greater<double>{}); }},
-        {"shell",     [](V& a) { sa::shell_sort(a, std::greater<double>{}); }},
+        {"bubble",    [](V& a) { algorithms::sort::bubble_sort(a, std::greater<double>{}); }},
+        {"selection", [](V& a) { algorithms::sort::selection_sort(a, std::greater<double>{}); }},
+        {"insertion", [](V& a) { algorithms::sort::insertion_sort(a, std::greater<double>{}); }},
+        {"cocktail",  [](V& a) { algorithms::sort::cocktail_sort(a, std::greater<double>{}); }},
+        {"cycle",     [](V& a) { algorithms::sort::cycle_sort(a, std::greater<double>{}); }},
+        {"merge",     [](V& a) { algorithms::sort::merge_sort(a, std::greater<double>{}); }},
+        {"quick",     [](V& a) { algorithms::sort::quick_sort(a, std::greater<double>{}); }},
+        {"heap",      [](V& a) { algorithms::sort::heap_sort(a, std::greater<double>{}); }},
+        {"shell",     [](V& a) { algorithms::sort::shell_sort(a, std::greater<double>{}); }},
     };
 
     constexpr int kTrials = 400;

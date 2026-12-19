@@ -6,13 +6,13 @@ module;
 // for vertices unreachable from src). Emits trace steps so a visualizer can
 // animate the frontier expanding level by level.
 
-export module ga.basic_algo.bfs;
+export module algorithms.graph.basic_algo.bfs;
 
 import std;
-import ga.graph;
-import ga.trace;
+import algorithms.graph.graph;
+import algorithms.graph.trace;
 
-export namespace ga {
+export namespace algorithms::graph {
   template <graph_like G>
   std::vector<vertex> bfs(const G& g, vertex src, const tracer& trace = ignore) {
     std::vector<vertex> parent(g.order(), nil);
@@ -46,4 +46,4 @@ export namespace ga {
     }
     return parent;
   }
-}  // namespace ga
+}  // namespace algorithms::graph

@@ -32,7 +32,7 @@
 #include <sa/advanced_sorts/radix.hpp>
 #include <sa/advanced_sorts/shell.hpp>
 
-namespace sa::studio {
+namespace algorithms::sort::studio {
 
 AnalyzerController::AnalyzerController(QObject* parent) : QObject(parent) {
     // Coalesce resultsChanged (which drives the chart) to a few times a second so a
@@ -51,47 +51,47 @@ AnalyzerController::~AnalyzerController() {
 
 std::vector<double> AnalyzerController::buildArray(const QString& dist, int n, quint64 seed) {
     const std::size_t sz = static_cast<std::size_t>(n);
-    if (dist == QStringLiteral("Sorted"))        return sa::gen::sorted(sz);
-    if (dist == QStringLiteral("Reversed"))      return sa::gen::reversed(sz);
-    if (dist == QStringLiteral("Nearly sorted")) return sa::gen::nearly_sorted(sz, 0, seed);
-    if (dist == QStringLiteral("Few unique"))    return sa::gen::few_unique(sz, 5, seed);
-    if (dist == QStringLiteral("Gaussian"))      return sa::gen::gaussian(sz, seed);
-    return sa::gen::random(sz, seed);
+    if (dist == QStringLiteral("Sorted"))        return algorithms::sort::gen::sorted(sz);
+    if (dist == QStringLiteral("Reversed"))      return algorithms::sort::gen::reversed(sz);
+    if (dist == QStringLiteral("Nearly sorted")) return algorithms::sort::gen::nearly_sorted(sz, 0, seed);
+    if (dist == QStringLiteral("Few unique"))    return algorithms::sort::gen::few_unique(sz, 5, seed);
+    if (dist == QStringLiteral("Gaussian"))      return algorithms::sort::gen::gaussian(sz, seed);
+    return algorithms::sort::gen::random(sz, seed);
 }
 
 void AnalyzerController::runAlgo(const QString& algo, std::vector<double> data) {
-    if (algo == QStringLiteral("Selection"))      sa::selection_sort(data);
-    else if (algo == QStringLiteral("Insertion")) sa::insertion_sort(data);
-    else if (algo == QStringLiteral("Cocktail"))  sa::cocktail_sort(data);
-    else if (algo == QStringLiteral("Cycle"))     sa::cycle_sort(data);
-    else if (algo == QStringLiteral("Merge"))     sa::merge_sort(data);
-    else if (algo == QStringLiteral("Quick"))     sa::quick_sort(data);
-    else if (algo == QStringLiteral("Heap"))      sa::heap_sort(data);
-    else if (algo == QStringLiteral("Shell"))     sa::shell_sort(data);
-    else if (algo == QStringLiteral("Radix"))     sa::radix_sort(data);
-    else if (algo == QStringLiteral("Counting"))  sa::counting_sort(data);
-    else if (algo == QStringLiteral("Bucket"))    sa::bucket_sort(data);
-    else                                          sa::bubble_sort(data);
-    sa::bench::do_not_optimize(data);
+    if (algo == QStringLiteral("Selection"))      algorithms::sort::selection_sort(data);
+    else if (algo == QStringLiteral("Insertion")) algorithms::sort::insertion_sort(data);
+    else if (algo == QStringLiteral("Cocktail"))  algorithms::sort::cocktail_sort(data);
+    else if (algo == QStringLiteral("Cycle"))     algorithms::sort::cycle_sort(data);
+    else if (algo == QStringLiteral("Merge"))     algorithms::sort::merge_sort(data);
+    else if (algo == QStringLiteral("Quick"))     algorithms::sort::quick_sort(data);
+    else if (algo == QStringLiteral("Heap"))      algorithms::sort::heap_sort(data);
+    else if (algo == QStringLiteral("Shell"))     algorithms::sort::shell_sort(data);
+    else if (algo == QStringLiteral("Radix"))     algorithms::sort::radix_sort(data);
+    else if (algo == QStringLiteral("Counting"))  algorithms::sort::counting_sort(data);
+    else if (algo == QStringLiteral("Bucket"))    algorithms::sort::bucket_sort(data);
+    else                                          algorithms::sort::bubble_sort(data);
+    algorithms::sort::bench::do_not_optimize(data);
 }
 
 void AnalyzerController::countAlgo(const QString& algo, std::vector<double> data,
                                    std::size_t& compares, std::size_t& swaps,
                                    std::size_t& writes) {
-    sa::bench::counters c;
-    auto tr = sa::bench::count_into(c);
-    if (algo == QStringLiteral("Selection"))      sa::selection_sort(data, sa::less{}, tr);
-    else if (algo == QStringLiteral("Insertion")) sa::insertion_sort(data, sa::less{}, tr);
-    else if (algo == QStringLiteral("Cocktail"))  sa::cocktail_sort(data, sa::less{}, tr);
-    else if (algo == QStringLiteral("Cycle"))     sa::cycle_sort(data, sa::less{}, tr);
-    else if (algo == QStringLiteral("Merge"))     sa::merge_sort(data, sa::less{}, tr);
-    else if (algo == QStringLiteral("Quick"))     sa::quick_sort(data, sa::less{}, tr);
-    else if (algo == QStringLiteral("Heap"))      sa::heap_sort(data, sa::less{}, tr);
-    else if (algo == QStringLiteral("Shell"))     sa::shell_sort(data, sa::less{}, tr);
-    else if (algo == QStringLiteral("Radix"))     sa::radix_sort(data, tr);
-    else if (algo == QStringLiteral("Counting"))  sa::counting_sort(data, tr);
-    else if (algo == QStringLiteral("Bucket"))    sa::bucket_sort(data, tr);
-    else                                          sa::bubble_sort(data, sa::less{}, tr);
+    algorithms::sort::bench::counters c;
+    auto tr = algorithms::sort::bench::count_into(c);
+    if (algo == QStringLiteral("Selection"))      algorithms::sort::selection_sort(data, algorithms::sort::less{}, tr);
+    else if (algo == QStringLiteral("Insertion")) algorithms::sort::insertion_sort(data, algorithms::sort::less{}, tr);
+    else if (algo == QStringLiteral("Cocktail"))  algorithms::sort::cocktail_sort(data, algorithms::sort::less{}, tr);
+    else if (algo == QStringLiteral("Cycle"))     algorithms::sort::cycle_sort(data, algorithms::sort::less{}, tr);
+    else if (algo == QStringLiteral("Merge"))     algorithms::sort::merge_sort(data, algorithms::sort::less{}, tr);
+    else if (algo == QStringLiteral("Quick"))     algorithms::sort::quick_sort(data, algorithms::sort::less{}, tr);
+    else if (algo == QStringLiteral("Heap"))      algorithms::sort::heap_sort(data, algorithms::sort::less{}, tr);
+    else if (algo == QStringLiteral("Shell"))     algorithms::sort::shell_sort(data, algorithms::sort::less{}, tr);
+    else if (algo == QStringLiteral("Radix"))     algorithms::sort::radix_sort(data, tr);
+    else if (algo == QStringLiteral("Counting"))  algorithms::sort::counting_sort(data, tr);
+    else if (algo == QStringLiteral("Bucket"))    algorithms::sort::bucket_sort(data, tr);
+    else                                          algorithms::sort::bubble_sort(data, algorithms::sort::less{}, tr);
     compares = c.compare; swaps = c.swap; writes = c.writes();
 }
 
@@ -168,7 +168,7 @@ void AnalyzerController::run(const QVariantMap& config) {
                 // has ~10–16 ms granularity, so cpuMs can read 0 for fast cells.
                 const quint64 cpu0 = threadCpuTimeNs();
                 const auto wall0 = std::chrono::steady_clock::now();
-                auto r = sa::bench::time_it([&] { runAlgo(algo, base); }, reps, warmup);
+                auto r = algorithms::sort::bench::time_it([&] { runAlgo(algo, base); }, reps, warmup);
                 const auto wall1 = std::chrono::steady_clock::now();
                 const quint64 cpu1 = threadCpuTimeNs();
                 const quint64 cpuNs = cpu1 >= cpu0 ? cpu1 - cpu0 : 0;
@@ -183,10 +183,10 @@ void AnalyzerController::run(const QVariantMap& config) {
                 // Peak heap bytes: one dedicated untimed, tracer-free run with the
                 // allocation tracker on (kept separate so it skews neither timings nor
                 // op counts). Zero unless mem_tracker.cpp is linked.
-                sa::bench::mem::start();
+                algorithms::sort::bench::mem::start();
                 runAlgo(algo, base);
-                sa::bench::mem::stop();
-                const qulonglong peakBytes = static_cast<qulonglong>(sa::bench::mem::peak_bytes());
+                algorithms::sort::bench::mem::stop();
+                const qulonglong peakBytes = static_cast<qulonglong>(algorithms::sort::bench::mem::peak_bytes());
 
                 QVariantMap row;
                 row[QStringLiteral("algorithm")]  = algo;
@@ -262,4 +262,4 @@ bool AnalyzerController::exportCsv(const QUrl& url) const {
     return true;
 }
 
-}  // namespace sa::studio
+}  // namespace algorithms::sort::studio

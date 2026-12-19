@@ -1,31 +1,31 @@
 module;
 
-// se::seq — the sequence foundation for the search core.
+// algorithms::search::seq — the sequence foundation for the search core.
 //
 // Searching works on a 1-D sequence of elements. The data structure is just a
 // contiguous, index-addressable range (a std::vector<T> in practice), so this module
 // carries only the small shared vocabulary every search needs:
 //
-//   * se::index / se::nil — a position in the sequence (0..size-1). A search returns
-//     se::nil when the target is absent, mirroring ga::nil / sa::nil.
-//   * se::searchable<R, Compare> / se::sorted_searchable<R, Compare> — the C++20
+//   * algorithms::search::index / algorithms::search::nil — a position in the sequence (0..size-1). A search returns
+//     algorithms::search::nil when the target is absent, mirroring ga::nil / sa::nil.
+//   * algorithms::search::searchable<R, Compare> / algorithms::search::sorted_searchable<R, Compare> — the C++20
 //     concepts that constrain the generic searches: a sized forward range whose
 //     elements a Compare can strict-weak-order (searchable — the sequential searches),
 //     refined with random access for O(1) midpoint probing (sorted_searchable — the
 //     sorted searches). This is the "concept for generic programming" the spec asks for.
-//   * se::less            — the default comparator, so every algorithm is generic over
+//   * algorithms::search::less            — the default comparator, so every algorithm is generic over
 //     an arbitrary strict-weak-ordering Compare (the order the data is sorted by).
-//   * se::equivalent      — one shared notion of "found": a and b match when neither
+//   * algorithms::search::equivalent      — one shared notion of "found": a and b match when neither
 //     orders before the other (no separate operator== required).
 //
 // Presentation data — bar colours, probe markers, the chosen palette — deliberately
 // lives OUTSIDE the core, in the visualizer, so the core stays a pure, allocation-
 // light computation layer (the same split as the sort / graph studios' cores).
 
-export module se.seq;
+export module algorithms.search.seq;
 import std;
 
-export namespace se {
+export namespace algorithms::search {
   using index = std::size_t;
   inline constexpr index nil = static_cast<index>(-1);   // "not found" / "no position"
 
@@ -39,17 +39,17 @@ export namespace se {
   // derives both "equivalent" (neither cmp(a,b) nor cmp(b,a)) and, for the sorted
   // searches, which half to keep. The elements need NOT be std::totally_ordered
   // themselves: a custom Compare (std::greater, a projection, a type with no operator<)
-  // is enough. The default case — relying on operator< via se::less — is `orderable`.
+  // is enough. The default case — relying on operator< via algorithms::search::less — is `orderable`.
   template <typename Compare, typename E>
   concept comparator_for = std::strict_weak_order<const Compare&, const E&, const E&>;
 
-  // An element orderable by the default comparator (operator< via se::less).
+  // An element orderable by the default comparator (operator< via algorithms::search::less).
   template <typename E>
   concept orderable = comparator_for<less, E>;
 
   // The contract EVERY search shares: a sized, forward range whose elements a Compare
   // can order. `sized` + `forward` (not random-access) because a search returns an
-  // se::index position and reports a[i] to the tracer — the positional model needs a
+  // algorithms::search::index position and reports a[i] to the tracer — the positional model needs a
   // known size, but linear / sentinel need only a single forward pass.
   template <typename R, typename Compare = less>
   concept searchable =
@@ -73,4 +73,4 @@ export namespace se {
   inline bool equivalent(const T& a, const T& b, Compare& cmp) {
     return !cmp(a, b) && !cmp(b, a);
   }
-}  // namespace se
+}  // namespace algorithms::search

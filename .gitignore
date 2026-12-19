@@ -52,3 +52,8 @@ CMakeLists.txt.user
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# ---- Visual Studio unit-test results / coverage ----
+*.coverage
+*.coveragexml
+TestResults/

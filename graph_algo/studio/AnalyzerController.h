@@ -22,7 +22,7 @@
 // time (begin/endInsertRows) so the ListView only creates the new row's delegates
 // instead of rebuilding every row on each streamed result. Exposes the whole row map
 // (RowData) and a precomputed size-group boundary flag (GroupStart, O(1)).
-namespace ga::studio {
+namespace algorithms::graph::studio {
 
 class AnalyzerResultsModel : public QAbstractListModel {
     Q_OBJECT
@@ -70,8 +70,8 @@ private:
 };
 
 // QML-facing controller for the headless benchmark workspace (the Analyzer). It
-// generates synthetic graphs with ga::gen, runs the ga::core algorithms WITHOUT
-// a tracer (pure computation), times them with ga::bench on a worker thread, and
+// generates synthetic graphs with algorithms::graph::gen, runs the algorithms::graph::core algorithms WITHOUT
+// a tracer (pure computation), times them with algorithms::graph::bench on a worker thread, and
 // publishes the rows for a QML table. No rendering — but the graph itself still
 // lives in memory, so a cell is SKIPPED when its adjacency would exceed a memory
 // budget (notably the Θ(n²) "complete" family at large n, which would otherwise
@@ -136,18 +136,18 @@ signals:
 private:
     // Build one graph for (family, n). Writes the realized order/size (grid rounds
     // n to a square; random clamps m) into nOut/mOut. Static: touches no members.
-    static ga::graph<double> buildGraph(const QString& family, int n, bool directed,
+    static algorithms::graph::graph<double> buildGraph(const QString& family, int n, bool directed,
                                         bool weighted, int avgDegree, quint64 seed,
                                         int& nOut, int& mOut);
-    // Run one algorithm on g from src. With the default (ga::ignore) tracer it's a
+    // Run one algorithm on g from src. With the default (algorithms::graph::ignore) tracer it's a
     // pure timed computation; pass a counting tracer for a separate untimed run.
-    static void runAlgo(const QString& algo, const ga::graph<double>& g,
-                        ga::vertex src, const ga::tracer& tr = ga::ignore);
+    static void runAlgo(const QString& algo, const algorithms::graph::graph<double>& g,
+                        algorithms::graph::vertex src, const algorithms::graph::tracer& tr = algorithms::graph::ignore);
 
     // A source vertex in the graph's largest (weakly) connected component, so a
     // single-source traversal (BFS/DFS/Dijkstra/Prim) measures a representative
     // chunk rather than a tiny component when the generated graph is disconnected.
-    static ga::vertex pickSource(const ga::graph<double>& g);
+    static algorithms::graph::vertex pickSource(const algorithms::graph::graph<double>& g);
 
     // Upper-bound estimate of the heap bytes the graph's adjacency will occupy for
     // (family, n): the number of stored directed-edge entries × sizeof(edge). Used
@@ -185,4 +185,4 @@ private:
     bool m_resultsDirty = false;
 };
 
-}  // namespace ga::studio
+}  // namespace algorithms::graph::studio

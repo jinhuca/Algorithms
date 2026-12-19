@@ -16,7 +16,7 @@
 #include <thread>
 #include <vector>
 
-namespace sa::studio {
+namespace algorithms::sort::studio {
 
 // Incremental model backing the Analyzer's results table: rows are appended one at a
 // time so the ListView only creates the new row's delegates instead of rebuilding
@@ -68,8 +68,8 @@ private:
 };
 
 // QML-facing controller for the headless benchmark workspace (the Analyzer). It
-// generates arrays with sa::gen, runs the sa::core sorts WITHOUT a tracer (pure
-// computation) timed with sa::bench on a worker thread, plus a separate untimed
+// generates arrays with algorithms::sort::gen, runs the algorithms::sort::core sorts WITHOUT a tracer (pure
+// computation) timed with algorithms::sort::bench on a worker thread, plus a separate untimed
 // counted run for comparison/swap totals, and streams the rows for a QML table +
 // scaling chart. Sibling to VisualizerController.
 class AnalyzerController : public QObject {
@@ -166,4 +166,4 @@ private:
     bool m_resultsDirty = false;
 };
 
-}  // namespace sa::studio
+}  // namespace algorithms::sort::studio

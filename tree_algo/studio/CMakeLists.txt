@@ -23,8 +23,8 @@ qt_policy(SET QTP0004 NEW)
 # Studio module library + QML module (URI TreeStudio), linkable into the standalone exe
 # below or the Algorithms umbrella app.
 qt_add_library(treestudio STATIC
-    PlaceholderController.cpp
-    PlaceholderController.h
+    TreeController.cpp
+    TreeController.h
 )
 qt_add_qml_module(treestudio
     URI TreeStudio
@@ -32,6 +32,12 @@ qt_add_qml_module(treestudio
     QML_FILES
         qml/Main.qml
         qml/TreeRoot.qml
+        qml/HomePage.qml
+        qml/TreePage.qml
+        qml/HeapPage.qml
+        qml/RangePage.qml
+        qml/TriePage.qml
+        qml/KnowledgePage.qml
     RESOURCES
         tr_logo.svg
 )

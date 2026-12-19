@@ -6,13 +6,13 @@ module;
 // via the out-parameter `parent`, the shortest-path tree. Emits trace steps —
 // visit_vertex when a vertex is settled, relax_edge (with the new distance in
 // step.value) when a shorter path is found — so a visualizer can animate it.
-export module ga.short_paths.dijkstra;
+export module algorithms.graph.short_paths.dijkstra;
 
 import std;
-import ga.graph;
-import ga.trace;
+import algorithms.graph.graph;
+import algorithms.graph.trace;
 
-export namespace ga {
+export namespace algorithms::graph {
   template <graph_like G>
   std::vector<weight_t<G>> dijkstra(const G& g, vertex src,
     std::vector<vertex>* parent = nullptr,
@@ -56,4 +56,4 @@ export namespace ga {
     if(parent) *parent = std::move(par);
     return dist;
   }
-}  // namespace ga
+}  // namespace algorithms::graph

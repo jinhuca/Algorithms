@@ -165,19 +165,25 @@ def main(argv) -> int:
     names = module_headers(files, modules_root, out_root)
 
     stale = []
+    wrote = 0
     for ixx in files:
         hpp = hpp_for(ixx, out_root, modules_root)
         expected = transform(ixx, names, out_root, project, args.ns)
+        current = hpp.read_text(encoding="utf-8") if hpp.exists() else None
+        in_sync = current is not None and current.splitlines() == expected.splitlines()
         if args.check:
-            current = hpp.read_text(encoding="utf-8") if hpp.exists() else ""
-            if current.splitlines() != expected.splitlines():
+            if not in_sync:
                 stale.append(hpp)
-        else:
+        elif not in_sync:
+            # Only write when the content actually changed, so an in-sync twin keeps its
+            # mtime and dependents don't needlessly recompile (lets a build regenerate every
+            # time cheaply). EOL follows the .ixx.
             eol = _detect_eol(ixx)
             hpp.parent.mkdir(parents=True, exist_ok=True)
             with open(hpp, "w", encoding="utf-8", newline="") as f:
                 f.write(expected.replace("\n", eol))
             print(f"wrote {hpp.relative_to(root)} from {ixx.relative_to(root)}")
+            wrote += 1
 
     if args.check:
         if stale:
@@ -189,6 +195,10 @@ def main(argv) -> int:
             )
             return 1
         print(f"ok: all {args.project}/core/include/{args.ns}/*.hpp are in sync with their .ixx")
+    elif wrote == 0:
+        print(f"ok: all {args.project}/core/include/{args.ns}/*.hpp already in sync with their .ixx")
+    else:
+        print(f"regenerated {wrote} {args.ns} header twin(s) from their .ixx")
     return 0
 
 

@@ -1,6 +1,6 @@
 module;
 
-// sa::trace — the instrumentation hook that connects the sort algorithms to a
+// algorithms::sort::trace — the instrumentation hook that connects the sort algorithms to a
 // visualizer, mirroring ga::trace in the graph studio.
 //
 // Every algorithm takes an optional `tracer` callback and emits a `step` at each
@@ -14,12 +14,12 @@ module;
 // bar height). So a single tracer type serves every sort, and a generic sort over
 // an arithmetic T fills `value`; for a non-arithmetic T it simply stays 0.
 
-export module sa.trace;
+export module algorithms.sort.trace;
 
 import std;
-import sa.seq;
+import algorithms.sort.seq;
 
-export namespace sa {
+export namespace algorithms::sort {
   enum class evt {
     compare,        // comparing a[i] with a[j]
     swap,           // a[i] and a[j] exchanged
@@ -53,4 +53,4 @@ export namespace sa {
     if constexpr(std::is_arithmetic_v<T>) return static_cast<double>(x);
     else return 0.0;
   }
-}  // namespace sa
+}  // namespace algorithms::sort

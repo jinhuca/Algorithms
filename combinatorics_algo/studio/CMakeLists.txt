@@ -23,8 +23,8 @@ qt_policy(SET QTP0004 NEW)
 # Studio module library + QML module (URI CombinatoricsStudio), linkable into the standalone exe
 # below or the Algorithms umbrella app.
 qt_add_library(combinatoricsstudio STATIC
-    PlaceholderController.cpp
-    PlaceholderController.h
+    CombinatoricsController.cpp
+    CombinatoricsController.h
 )
 qt_add_qml_module(combinatoricsstudio
     URI CombinatoricsStudio
@@ -32,6 +32,14 @@ qt_add_qml_module(combinatoricsstudio
     QML_FILES
         qml/Main.qml
         qml/CombinatoricsRoot.qml
+        qml/HomePage.qml
+        qml/CalculatorPage.qml
+        qml/PascalPage.qml
+        qml/EnumeratorPage.qml
+        qml/RankingPage.qml
+        qml/SearchPage.qml
+        qml/SudokuPage.qml
+        qml/KnowledgePage.qml
     RESOURCES
         cb_logo.svg
 )

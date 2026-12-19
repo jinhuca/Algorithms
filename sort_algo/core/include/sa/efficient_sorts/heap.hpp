@@ -44,7 +44,7 @@
 #include "../seq/seq.hpp"
 #include "../seq/trace.hpp"
 
-namespace sa {
+namespace algorithms::sort {
   namespace detail {
     // Restore the max-heap property at `root` within the heap a[0..n). Uses the
     // comparator as "<", so the largest element bubbles to the top.
@@ -82,4 +82,4 @@ namespace sa {
     }
     trace({.kind = evt::mark_sorted, .i = 0, .line = 3});
   }
-}  // namespace sa
+}  // namespace algorithms::sort

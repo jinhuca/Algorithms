@@ -25,7 +25,7 @@
 #include <ga/short_paths/bellman_ford.hpp>
 #include <ga/short_paths/dijkstra.hpp>
 
-namespace ga::studio {
+namespace algorithms::graph::studio {
 
 QString VisualizerController::appVersion() const { return QStringLiteral(GA_APP_VERSION); }
 
@@ -510,5 +510,5 @@ void VisualizerController::loadNamedSample(const QString& name) {
     emit graphChanged();
 }
 
-}  // namespace ga::studio
+}  // namespace algorithms::graph::studio
 

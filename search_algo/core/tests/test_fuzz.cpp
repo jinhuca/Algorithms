@@ -42,19 +42,19 @@ static std::vector<double> make_array(std::mt19937_64& rng, std::size_t maxN) {
 
 int main() {
     using V = std::vector<double>;
-    struct Named { const char* name; std::function<se::index(const V&, double)> run; };
+    struct Named { const char* name; std::function<algorithms::search::index(const V&, double)> run; };
 
     const std::vector<Named> sorted_algos = {
-        {"binary",        [](const V& a, double t) { return se::binary_search(a, t); }},
-        {"ternary",       [](const V& a, double t) { return se::ternary_search(a, t); }},
-        {"jump",          [](const V& a, double t) { return se::jump_search(a, t); }},
-        {"exponential",   [](const V& a, double t) { return se::exponential_search(a, t); }},
-        {"interpolation", [](const V& a, double t) { return se::interpolation_search(a, t); }},
-        {"fibonacci",     [](const V& a, double t) { return se::fibonacci_search(a, t); }},
+        {"binary",        [](const V& a, double t) { return algorithms::search::binary_search(a, t); }},
+        {"ternary",       [](const V& a, double t) { return algorithms::search::ternary_search(a, t); }},
+        {"jump",          [](const V& a, double t) { return algorithms::search::jump_search(a, t); }},
+        {"exponential",   [](const V& a, double t) { return algorithms::search::exponential_search(a, t); }},
+        {"interpolation", [](const V& a, double t) { return algorithms::search::interpolation_search(a, t); }},
+        {"fibonacci",     [](const V& a, double t) { return algorithms::search::fibonacci_search(a, t); }},
     };
     const std::vector<Named> seq_algos = {
-        {"linear",   [](const V& a, double t) { return se::linear_search(a, t); }},
-        {"sentinel", [](const V& a, double t) { return se::sentinel_search(a, t); }},
+        {"linear",   [](const V& a, double t) { return algorithms::search::linear_search(a, t); }},
+        {"sentinel", [](const V& a, double t) { return algorithms::search::sentinel_search(a, t); }},
     };
 
     constexpr int kTrials = 500;
@@ -83,8 +83,8 @@ int main() {
         for (double t : targets) {
             const bool ref = std::binary_search(sorted_arr.begin(), sorted_arr.end(), t);
             for (const auto& alg : sorted_algos) {
-                const se::index r = alg.run(sorted_arr, t);
-                const bool found = (r != se::nil);
+                const algorithms::search::index r = alg.run(sorted_arr, t);
+                const bool found = (r != algorithms::search::nil);
                 if (found != ref) {
                     std::printf("FAIL %s trial=%d n=%zu t=%g: found=%d ref=%d\n",
                                 alg.name, trial, sorted_arr.size(), t, found, ref);
@@ -104,8 +104,8 @@ int main() {
         for (double t : targets) {
             const bool ref = std::find(arr.begin(), arr.end(), t) != arr.end();
             for (const auto& alg : seq_algos) {
-                const se::index r = alg.run(arr, t);
-                const bool found = (r != se::nil);
+                const algorithms::search::index r = alg.run(arr, t);
+                const bool found = (r != algorithms::search::nil);
                 if (found != ref) {
                     std::printf("FAIL %s (unsorted) trial=%d n=%zu t=%g: found=%d ref=%d\n",
                                 alg.name, trial, arr.size(), t, found, ref);

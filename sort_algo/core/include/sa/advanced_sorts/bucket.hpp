@@ -47,7 +47,7 @@
 #include "../seq/seq.hpp"
 #include "../seq/trace.hpp"
 
-namespace sa {
+namespace algorithms::sort {
   template <arithmetically_sortable R>
   void bucket_sort(R& data, const tracer& trace = ignore) {
     using T = std::ranges::range_value_t<R>;
@@ -88,4 +88,4 @@ namespace sa {
     }
     trace({.kind = evt::mark_sorted, .i = 0, .line = 0});
   }
-}  // namespace sa
+}  // namespace algorithms::sort

@@ -9,13 +9,13 @@ module;
 // Emits a `read` as it scatters each value and an `overwrite` as it writes the sorted
 // result back. Ascending only.
 
-export module sa.advanced_sorts.bucket;
+export module algorithms.sort.advanced_sorts.bucket;
 
 import std;
-import sa.seq;
-import sa.trace;
+import algorithms.sort.seq;
+import algorithms.sort.trace;
 
-export namespace sa {
+export namespace algorithms::sort {
   template <arithmetically_sortable R>
   void bucket_sort(R& data, const tracer& trace = ignore) {
     using T = std::ranges::range_value_t<R>;
@@ -56,4 +56,4 @@ export namespace sa {
     }
     trace({.kind = evt::mark_sorted, .i = 0, .line = 0});
   }
-}  // namespace sa
+}  // namespace algorithms::sort

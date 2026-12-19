@@ -6,12 +6,12 @@ module;
 // access pattern (it never jumps backward like binary search). Emits a probe at each
 // block boundary (and an eliminate for each skipped block), then probes inside the
 // final block.
-export module se.sorted_searches.jump;
+export module algorithms.search.sorted_searches.jump;
 import std;
-import se.seq;
-import se.trace;
+import algorithms.search.seq;
+import algorithms.search.trace;
 
-export namespace se {
+export namespace algorithms::search {
   template <sorted_searchable R, typename Compare = less>
   index jump_search(const R& data, const std::ranges::range_value_t<R>& target,
     Compare cmp = {}, const tracer& trace = ignore) {
@@ -44,4 +44,4 @@ export namespace se {
     trace({.kind = evt::not_found, .line = 5});
     return nil;
   }
-}  // namespace se
+}  // namespace algorithms::search

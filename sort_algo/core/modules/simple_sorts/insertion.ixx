@@ -7,13 +7,13 @@ module;
 // per examined neighbour, and `overwrite` steps for each shift + the final drop — so
 // the visualizer shows the gap sliding, not a swap.
 
-export module sa.simple_sorts.insertion;
+export module algorithms.sort.simple_sorts.insertion;
 
 import std;
-import sa.seq;
-import sa.trace;
+import algorithms.sort.seq;
+import algorithms.sort.trace;
 
-export namespace sa {
+export namespace algorithms::sort {
   template <typename R, typename Compare = less>
     requires sortable<R, Compare>
   void insertion_sort(R& data, Compare cmp = {}, const tracer& trace = ignore) {
@@ -41,4 +41,4 @@ export namespace sa {
     }
     if(n > 0) trace({.kind = evt::mark_sorted, .i = 0, .line = 0});
   }
-}  // namespace sa
+}  // namespace algorithms::sort

@@ -13,7 +13,7 @@
 #  error "ga core requires a C++20 compiler (GCC >= 11)."
 #endif
 
-// ga::trace — the instrumentation hook that connects algorithms to a visualizer.
+// algorithms::graph::trace — the instrumentation hook that connects algorithms to a visualizer.
 //
 // Every algorithm takes an optional `tracer` callback and emits a `step` at each
 // interesting moment (discovering a vertex, relaxing an edge, finishing, ...).
@@ -48,7 +48,7 @@
 #include <vector>
 #include "graph.hpp"
 
-namespace ga {
+namespace algorithms::graph {
   enum class evt {
     discover_vertex,   // vertex first reached / enqueued (becomes "frontier")
     visit_vertex,      // vertex taken off the frontier / now "current"
@@ -73,4 +73,4 @@ namespace ga {
 
   // Default no-op tracer, so algorithms can call the tracer unconditionally.
   inline void ignore(const step&) {}
-}  // namespace ga
+}  // namespace algorithms::graph

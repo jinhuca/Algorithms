@@ -14,9 +14,9 @@
 // the original positions stayed in ascending order. The QML colours each bar by its
 // original position (a left→right rainbow on input), so stability is visible: stable
 // sorts keep the rainbow locally ascending within each key group; unstable ones
-// scramble it. Reuses the real sa::core sorts (generic over the element type) — no
+// scramble it. Reuses the real algorithms::sort::core sorts (generic over the element type) — no
 // core changes; only the comparison sorts are offered (radix is non-comparison).
-namespace sa::studio {
+namespace algorithms::sort::studio {
 
 class StabilityController : public QObject {
     Q_OBJECT
@@ -67,4 +67,4 @@ private:
     bool m_stable = true;
 };
 
-}  // namespace sa::studio
+}  // namespace algorithms::sort::studio

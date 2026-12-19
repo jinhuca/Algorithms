@@ -17,7 +17,7 @@
 #include <se/sorted_searches/interpolation.hpp>
 #include <se/sorted_searches/fibonacci.hpp>
 
-namespace se::studio {
+namespace algorithms::search::studio {
 
 QString VisualizerController::appVersion() const { return QStringLiteral(SE_APP_VERSION); }
 
@@ -51,18 +51,18 @@ void VisualizerController::setTargetMode(const QString& m) {
 std::vector<double> VisualizerController::buildArray(int n, quint64 seed) const {
     if (n < 1) n = 1;
     const std::size_t sz = static_cast<std::size_t>(n);
-    if (m_distribution == QStringLiteral("Random"))     return se::gen::random_sorted(sz, seed);
-    if (m_distribution == QStringLiteral("Few unique")) return se::gen::few_unique_sorted(sz, 5, seed);
-    if (m_distribution == QStringLiteral("Gaussian"))   return se::gen::gaussian_sorted(sz, seed);
-    return se::gen::sorted(sz);
+    if (m_distribution == QStringLiteral("Random"))     return algorithms::search::gen::random_sorted(sz, seed);
+    if (m_distribution == QStringLiteral("Few unique")) return algorithms::search::gen::few_unique_sorted(sz, 5, seed);
+    if (m_distribution == QStringLiteral("Gaussian"))   return algorithms::search::gen::gaussian_sorted(sz, seed);
+    return algorithms::search::gen::sorted(sz);
 }
 
 void VisualizerController::recomputeTarget() {
     if (m_customTarget) { emit targetChanged(); return; }
-    if (m_targetMode == QStringLiteral("Present: first"))  m_target = se::gen::present_target(m_array, 0.0);
-    else if (m_targetMode == QStringLiteral("Present: last")) m_target = se::gen::present_target(m_array, 1.0);
-    else if (m_targetMode == QStringLiteral("Absent"))     m_target = se::gen::missing_target(m_array);
-    else                                                   m_target = se::gen::present_target(m_array, 0.5);
+    if (m_targetMode == QStringLiteral("Present: first"))  m_target = algorithms::search::gen::present_target(m_array, 0.0);
+    else if (m_targetMode == QStringLiteral("Present: last")) m_target = algorithms::search::gen::present_target(m_array, 1.0);
+    else if (m_targetMode == QStringLiteral("Absent"))     m_target = algorithms::search::gen::missing_target(m_array);
+    else                                                   m_target = algorithms::search::gen::present_target(m_array, 0.5);
     emit targetChanged();
 }
 
@@ -91,17 +91,17 @@ void VisualizerController::rebuild() { record(); }
 // exact timeline the UI will replay. Ascending order (the array is sorted ascending).
 void VisualizerController::record() {
     m_steps.clear();
-    auto rec = se::tracer([this](const se::step& s) { m_steps.push_back(s); });
+    auto rec = algorithms::search::tracer([this](const algorithms::search::step& s) { m_steps.push_back(s); });
     const double t = m_target;
 
-    if (m_algorithm == QStringLiteral("Linear"))             se::linear_search(m_array, t, se::less{}, rec);
-    else if (m_algorithm == QStringLiteral("Sentinel"))      se::sentinel_search(m_array, t, se::less{}, rec);
-    else if (m_algorithm == QStringLiteral("Ternary"))       se::ternary_search(m_array, t, se::less{}, rec);
-    else if (m_algorithm == QStringLiteral("Jump"))          se::jump_search(m_array, t, se::less{}, rec);
-    else if (m_algorithm == QStringLiteral("Exponential"))   se::exponential_search(m_array, t, se::less{}, rec);
-    else if (m_algorithm == QStringLiteral("Interpolation")) se::interpolation_search(m_array, t, se::less{}, rec);
-    else if (m_algorithm == QStringLiteral("Fibonacci"))     se::fibonacci_search(m_array, t, se::less{}, rec);
-    else                                                     se::binary_search(m_array, t, se::less{}, rec);
+    if (m_algorithm == QStringLiteral("Linear"))             algorithms::search::linear_search(m_array, t, algorithms::search::less{}, rec);
+    else if (m_algorithm == QStringLiteral("Sentinel"))      algorithms::search::sentinel_search(m_array, t, algorithms::search::less{}, rec);
+    else if (m_algorithm == QStringLiteral("Ternary"))       algorithms::search::ternary_search(m_array, t, algorithms::search::less{}, rec);
+    else if (m_algorithm == QStringLiteral("Jump"))          algorithms::search::jump_search(m_array, t, algorithms::search::less{}, rec);
+    else if (m_algorithm == QStringLiteral("Exponential"))   algorithms::search::exponential_search(m_array, t, algorithms::search::less{}, rec);
+    else if (m_algorithm == QStringLiteral("Interpolation")) algorithms::search::interpolation_search(m_array, t, algorithms::search::less{}, rec);
+    else if (m_algorithm == QStringLiteral("Fibonacci"))     algorithms::search::fibonacci_search(m_array, t, algorithms::search::less{}, rec);
+    else                                                     algorithms::search::binary_search(m_array, t, algorithms::search::less{}, rec);
 
     emit timelineChanged();
     seek(-1);
@@ -124,16 +124,16 @@ void VisualizerController::render() {
     auto inRange = [n](int idx) { return idx >= 0 && idx < n; };
 
     for (int k = 0; k <= m_cursor && k < stepCount(); ++k) {
-        const se::step& s = m_steps[static_cast<std::size_t>(k)];
+        const algorithms::search::step& s = m_steps[static_cast<std::size_t>(k)];
         const int i = static_cast<int>(s.i), j = static_cast<int>(s.j);
         switch (s.kind) {
-            case se::evt::probe:    ++m_probes; break;
-            case se::evt::lo_bound: if (inRange(i)) { lo = i; windowActive = true; } break;
-            case se::evt::hi_bound: if (inRange(i)) { hi = i; windowActive = true; } break;
-            case se::evt::eliminate:
+            case algorithms::search::evt::probe:    ++m_probes; break;
+            case algorithms::search::evt::lo_bound: if (inRange(i)) { lo = i; windowActive = true; } break;
+            case algorithms::search::evt::hi_bound: if (inRange(i)) { hi = i; windowActive = true; } break;
+            case algorithms::search::evt::eliminate:
                 for (int p = i; p <= j && inRange(p); ++p) eliminated[static_cast<std::size_t>(p)] = 1;
                 break;
-            case se::evt::found: if (inRange(i)) m_foundIndex = i; break;
+            case algorithms::search::evt::found: if (inRange(i)) m_foundIndex = i; break;
             default: break;
         }
     }
@@ -151,8 +151,8 @@ void VisualizerController::render() {
     // the discarded region: mark every already-probed index as eliminated.
     if (sequential) {
         for (int k = 0; k < m_cursor && k < stepCount(); ++k) {
-            const se::step& s = m_steps[static_cast<std::size_t>(k)];
-            if (s.kind == se::evt::probe && inRange(static_cast<int>(s.i)))
+            const algorithms::search::step& s = m_steps[static_cast<std::size_t>(k)];
+            if (s.kind == algorithms::search::evt::probe && inRange(static_cast<int>(s.i)))
                 states[static_cast<int>(s.i)] = BarModel::Eliminated;
         }
     }
@@ -164,35 +164,35 @@ void VisualizerController::render() {
     m_stepKind.clear();
     m_stepLine = -1;
     if (m_cursor >= 0 && m_cursor < stepCount()) {
-        const se::step& s = m_steps[static_cast<std::size_t>(m_cursor)];
+        const algorithms::search::step& s = m_steps[static_cast<std::size_t>(m_cursor)];
         const int i = static_cast<int>(s.i), j = static_cast<int>(s.j);
         m_stepLine = s.line;
         switch (s.kind) {
-            case se::evt::probe:
+            case algorithms::search::evt::probe:
                 if (inRange(i)) states[i] = BarModel::Probe;
                 m_stepKind = QStringLiteral("probe");
                 m_note = QStringLiteral("Probe a[%1] = %2  (target %3)")
                              .arg(i).arg(s.value, 0, 'g', 4).arg(m_target, 0, 'g', 4);
                 break;
-            case se::evt::mid:
+            case algorithms::search::evt::mid:
                 if (inRange(i)) states[i] = BarModel::Probe;
                 m_stepKind = QStringLiteral("mid");
                 m_note = QStringLiteral("Midpoint a[%1] = %2").arg(i).arg(s.value, 0, 'g', 4);
                 break;
-            case se::evt::lo_bound:
+            case algorithms::search::evt::lo_bound:
                 m_stepKind = QStringLiteral("lo_bound");
                 m_note = QStringLiteral("Low bound → %1").arg(i); break;
-            case se::evt::hi_bound:
+            case algorithms::search::evt::hi_bound:
                 m_stepKind = QStringLiteral("hi_bound");
                 m_note = QStringLiteral("High bound → %1").arg(i); break;
-            case se::evt::eliminate:
+            case algorithms::search::evt::eliminate:
                 m_stepKind = QStringLiteral("eliminate");
                 m_note = QStringLiteral("Discard a[%1 … %2]").arg(i).arg(j); break;
-            case se::evt::found:
+            case algorithms::search::evt::found:
                 if (inRange(i)) states[i] = BarModel::Found;
                 m_stepKind = QStringLiteral("found");
                 m_note = QStringLiteral("Found target at index %1").arg(i); break;
-            case se::evt::not_found:
+            case algorithms::search::evt::not_found:
                 m_stepKind = QStringLiteral("not_found");
                 m_note = QStringLiteral("Target is not present"); break;
             default: break;
@@ -231,4 +231,4 @@ void VisualizerController::seek(int target) {
     render();
 }
 
-}  // namespace se::studio
+}  // namespace algorithms::search::studio

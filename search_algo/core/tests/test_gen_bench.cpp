@@ -1,5 +1,5 @@
-// Dependency-free tests for the benchmark foundation: se::gen (synthetic array
-// generators + target pickers) and se::bench (timing harness + op-counters). No test
+// Dependency-free tests for the benchmark foundation: algorithms::search::gen (synthetic array
+// generators + target pickers) and algorithms::search::bench (timing harness + op-counters). No test
 // framework, so it builds anywhere; exits non-zero if any check fails.
 
 #include <algorithm>
@@ -22,7 +22,7 @@ static int failures = 0;
     } while (0)
 
 int main() {
-    using namespace se;
+    using namespace algorithms::search;
 
     // ---- sorted: ascending, evenly spaced ----
     {
@@ -104,7 +104,7 @@ int main() {
     {
         auto v = gen::sorted(50);
         bench::counters c;
-        linear_search(v, gen::missing_target(v), se::less{}, bench::count_into(c));
+        linear_search(v, gen::missing_target(v), algorithms::search::less{}, bench::count_into(c));
         CHECK(c.probe == 50);
         CHECK(c.not_found == 1);
         CHECK(c.total > 0);
@@ -116,7 +116,7 @@ int main() {
         auto v = gen::sorted(1024);
         bench::counters c;
         const double t = gen::present_target(v, 0.5);
-        binary_search(v, t, se::less{}, bench::count_into(c));
+        binary_search(v, t, algorithms::search::less{}, bench::count_into(c));
         CHECK(c.probe >= 1);
         CHECK(c.probe <= 11);                   // ceil(log2(1024)) = 10, + a little slack
         CHECK(c.found == 1);

@@ -1,6 +1,6 @@
 module;
 
-// sa::gen — synthetic array generators for benchmarking + demos (Qt-free), the
+// algorithms::sort::gen — synthetic array generators for benchmarking + demos (Qt-free), the
 // sort-algo analogue of ga::gen. Every generator is deterministic for a fixed
 // seed, so benchmark runs are reproducible and comparable across machines. They
 // build a std::vector<double> (bar heights) and emit no trace — generation is the
@@ -9,11 +9,11 @@ module;
 // The input *distribution* is what makes a simple sort fast or slow (already-sorted
 // vs reversed vs nearly-sorted vs few-unique), so each shape is its own generator.
 
-export module sa.gen;
+export module algorithms.sort.gen;
 
 import std;
 
-export namespace sa {
+export namespace algorithms::sort {
   namespace gen {
     using rng_t = std::mt19937_64;
 
@@ -91,4 +91,4 @@ export namespace sa {
       return v;
     }
   }  // namespace gen
-}  // namespace sa
+}  // namespace algorithms::sort

@@ -47,7 +47,7 @@
 #include "../graph/graph.hpp"
 #include "../graph/trace.hpp"
 
-namespace ga {
+namespace algorithms::graph {
   template <graph_like G>
   weight_t<G> prim(const G& g, vertex src, const tracer& trace = ignore) {
     using W = weight_t<G>;
@@ -87,4 +87,4 @@ namespace ga {
     }
     return total;
   }
-}  // namespace ga
+}  // namespace algorithms::graph

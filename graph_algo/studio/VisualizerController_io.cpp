@@ -23,7 +23,7 @@
 #include <ga/short_paths/bellman_ford.hpp>
 #include <ga/short_paths/dijkstra.hpp>
 
-namespace ga::studio {
+namespace algorithms::graph::studio {
 
 QString VisualizerController::toJson() const {
     QJsonObject root;
@@ -162,5 +162,5 @@ void VisualizerController::finishAsyncLoad(ParsedDoc doc) {
     emit loadingChanged();
 }
 
-}  // namespace ga::studio
+}  // namespace algorithms::graph::studio
 

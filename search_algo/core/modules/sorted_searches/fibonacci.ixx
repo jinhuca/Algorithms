@@ -6,13 +6,13 @@ module;
 // a fast divide, and it favours smaller forward jumps. O(log n) comparisons, O(1)
 // space, same asymptotics as binary search. Emits a probe per Fibonacci step and the
 // region eliminated each time.
-export module se.sorted_searches.fibonacci;
+export module algorithms.search.sorted_searches.fibonacci;
 
 import std;
-import se.seq;
-import se.trace;
+import algorithms.search.seq;
+import algorithms.search.trace;
 
-export namespace se {
+export namespace algorithms::search {
   template <sorted_searchable R, typename Compare = less>
   index fibonacci_search(const R& data, const std::ranges::range_value_t<R>& target,
     Compare cmp = {}, const tracer& trace = ignore) {
@@ -55,4 +55,4 @@ export namespace se {
     trace({.kind = evt::not_found, .line = 8});
     return nil;
   }
-}  // namespace se
+}  // namespace algorithms::search

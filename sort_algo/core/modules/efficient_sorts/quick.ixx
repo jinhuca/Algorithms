@@ -8,13 +8,13 @@ module;
 // pivot as a `cursor`, a compare per scanned element, swaps as elements are moved,
 // and marks each pivot settled — so a visualizer shows the partition forming.
 
-export module sa.efficient_sorts.quick;
+export module algorithms.sort.efficient_sorts.quick;
 
 import std;
-import sa.seq;
-import sa.trace;
+import algorithms.sort.seq;
+import algorithms.sort.trace;
 
-export namespace sa {
+export namespace algorithms::sort {
   namespace detail {
     template <typename It, typename Compare>
     std::size_t partition_lomuto(It a, std::size_t lo, std::size_t hi,
@@ -58,4 +58,4 @@ export namespace sa {
     detail::quick_sort_impl(a, n, cmp, trace);
     if(n > 0) trace({.kind = evt::mark_sorted, .i = 0, .line = 4});
   }
-}  // namespace sa
+}  // namespace algorithms::sort

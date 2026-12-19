@@ -19,7 +19,7 @@
 // Incremental model backing the Analyzer's results table: rows are appended one at a
 // time so the ListView only creates the new row's delegates. Exposes the row map plus
 // a size-group boundary flag.
-namespace se::studio {
+namespace algorithms::search::studio {
 
 class AnalyzerResultsModel : public QAbstractListModel {
     Q_OBJECT
@@ -67,9 +67,9 @@ private:
 };
 
 // QML-facing controller for the headless benchmark workspace (the Analyzer). It
-// generates sorted arrays with se::gen, counts probes with a se::bench tracer
+// generates sorted arrays with algorithms::search::gen, counts probes with a algorithms::search::bench tracer
 // (deterministic), and times a batch of searches without a tracer (pure computation)
-// with se::bench on a worker thread, streaming rows for a QML table + scaling chart.
+// with algorithms::search::bench on a worker thread, streaming rows for a QML table + scaling chart.
 class AnalyzerController : public QObject {
     Q_OBJECT
     QML_ELEMENT
@@ -151,4 +151,4 @@ private:
     bool m_resultsDirty = false;
 };
 
-}  // namespace se::studio
+}  // namespace algorithms::search::studio

@@ -47,15 +47,15 @@
 #include "../graph/graph.hpp"
 #include "../graph/trace.hpp"
 
-namespace ga {
+namespace algorithms::graph {
   template <graph_like G>
   weight_t<G> kruskal(const G& g, const tracer& trace = ignore) {
     using W = weight_t<G>;
     const std::size_t n = g.order();
 
     // One copy of each undirected edge (the graph stores both opposing halves).
-    // Use the graph's OWN edge type (edge_t<G>), not ga::edge<W>, so any graph_like
-    // representation works — not just ga::graph.
+    // Use the graph's OWN edge type (edge_t<G>), not algorithms::graph::edge<W>, so any graph_like
+    // representation works — not just algorithms::graph::graph.
     std::vector<edge_t<G>> edges;
     for(vertex u = 0; u < n; ++u)
       for(const auto& e : g.out(u))
@@ -89,4 +89,4 @@ namespace ga {
     }
     return total;
   }
-}  // namespace ga
+}  // namespace algorithms::graph

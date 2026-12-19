@@ -46,7 +46,7 @@
 #include "../seq/seq.hpp"
 #include "../seq/trace.hpp"
 
-namespace sa {
+namespace algorithms::sort {
   namespace detail {
     template <typename It, typename Compare>
     std::size_t partition_lomuto(It a, std::size_t lo, std::size_t hi,
@@ -90,4 +90,4 @@ namespace sa {
     detail::quick_sort_impl(a, n, cmp, trace);
     if(n > 0) trace({.kind = evt::mark_sorted, .i = 0, .line = 4});
   }
-}  // namespace sa
+}  // namespace algorithms::sort

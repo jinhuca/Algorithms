@@ -7,13 +7,13 @@ module;
 // two run heads and an `overwrite` as each merged value is written back, so a
 // visualizer shows the two runs interleaving into place.
 
-export module sa.efficient_sorts.merge;
+export module algorithms.sort.efficient_sorts.merge;
 
 import std;
-import sa.seq;
-import sa.trace;
+import algorithms.sort.seq;
+import algorithms.sort.trace;
 
-export namespace sa {
+export namespace algorithms::sort {
   namespace detail {
     template <typename It, typename Buf, typename Compare>
     void merge_runs(It a, Buf buf,
@@ -55,4 +55,4 @@ export namespace sa {
     detail::merge_sort_rec(a, buf.begin(), 0, n, cmp, trace);
     trace({.kind = evt::mark_sorted, .i = 0, .line = 0});
   }
-}  // namespace sa
+}  // namespace algorithms::sort

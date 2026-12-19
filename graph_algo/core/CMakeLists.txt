@@ -10,8 +10,10 @@ target_compile_features(ga_core INTERFACE cxx_std_20)
 
 # The headers under include/ga are GENERATED from the C++20 module sources under
 # core/modules (the .ixx, built by graph_algo.slnx) via scripts/gen_ga_hpp.py --
-# the .ixx are the source of truth. Guard against drift: fail the build if any
-# .hpp is stale relative to its .ixx. This runs in both the top-level build and
+# the .ixx are the source of truth. Keep the twins in sync: on every build,
+# regenerate any .hpp that is stale relative to its .ixx (unchanged twins keep
+# their mtime), so the build never stops on drift; the core library depends on
+# this so it runs before any consumer. This runs in both the top-level build and
 # the visualizer's standalone add_subdirectory(../core), so every consumer is
 # covered. Skipped (with a notice) when no Python is available.
 find_package(Python3 COMPONENTS Interpreter QUIET)
@@ -32,15 +34,16 @@ if (Python3_FOUND)
     endif()
 endif()
 if (_ga_python_ok)
-    add_custom_target(ga_header_sync_check ALL
+    add_custom_target(ga_header_sync ALL
         COMMAND ${Python3_EXECUTABLE} -I
                 "${CMAKE_CURRENT_SOURCE_DIR}/../../scripts/gen_hpp.py"
-                --project "${CMAKE_CURRENT_SOURCE_DIR}/.." --ns ga --check
+                --project "${CMAKE_CURRENT_SOURCE_DIR}/.." --ns ga
         WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/.."
-        COMMENT "Checking core/include/ga/*.hpp are in sync with their .ixx"
+        COMMENT "Syncing core/include/ga/*.hpp from their .ixx (regenerating any stale twin)"
         VERBATIM)
+    add_dependencies(ga_core ga_header_sync)
 else()
-    message(STATUS "No working Python3 interpreter; skipping the ga .hpp<->.ixx sync check")
+    message(STATUS "No working Python3 interpreter; skipping the ga .hpp<->.ixx auto-sync")
 endif()
 
 if (BUILD_TESTING)

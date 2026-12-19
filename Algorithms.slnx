@@ -4,39 +4,48 @@
     <Platform Name="x86" />
   </Configurations>
   <Folder Name="/search_algo/">
-    <Project Path="search_algo/core/modules/bench/bench.vcxproj" Id="974d7a49-d35b-4b2f-ad47-b8d4a7c6b434" />
-    <Project Path="search_algo/core/modules/gen/gen.vcxproj" Id="30a20a77-fe24-4bc6-9d85-a2f7f32bcf31" />
-    <Project Path="search_algo/core/modules/seq/seq.vcxproj" Id="c96ee8bc-9863-405d-9dfc-2ab6d301d8c5" />
-    <Project Path="search_algo/core/modules/sequential_searches/sequential_searches.vcxproj" Id="f3ae4024-5791-423d-88e0-40280c5e72c3" />
-    <Project Path="search_algo/core/modules/sorted_searches/sorted_searches.vcxproj" Id="2bfb0991-8979-4e13-b053-91e2bf4e808e" />
-    <Project Path="search_algo/core/modules/tests/se_tests.vcxproj" Id="8c66bc19-e176-4049-a4e3-cee357259d95" />
+    <Project Path="search_algo/core/modules/search.searches.vcxproj" Id="78389913-1338-46a1-b2d5-60498c17e0b3" />
   </Folder>
   <Folder Name="/sort_algo/">
-    <Project Path="sort_algo/core/modules/advanced_sorts/advanced_sorts.vcxproj" Id="a7777777-7777-4777-8777-777777777777" />
-    <Project Path="sort_algo/core/modules/bench/bench.vcxproj" Id="d4444444-4444-4444-8444-444444444444" />
-    <Project Path="sort_algo/core/modules/efficient_sorts/efficient_sorts.vcxproj" Id="f6666666-6666-4666-8666-666666666666" />
-    <Project Path="sort_algo/core/modules/gen/gen.vcxproj" Id="c3333333-3333-4333-8333-333333333333" />
-    <Project Path="sort_algo/core/modules/seq/seq.vcxproj" Id="a1111111-1111-4111-8111-111111111111" />
-    <Project Path="sort_algo/core/modules/simple_sorts/simple_sorts.vcxproj" Id="b2222222-2222-4222-8222-222222222222" />
-    <Project Path="sort_algo/core/modules/tests/sa_tests.vcxproj" Id="e5555555-5555-4555-8555-555555555555" />
+    <Project Path="sort_algo/core/modules/sort.sorts.vcxproj" Id="87f7de76-781b-4bc7-b2d1-bd19332452e3" />
   </Folder>
   <Folder Name="/tree_algo/">
-    <Project Path="tree_algo/core/modules/tree/tree.vcxproj" Id="84305C13-36A3-49F7-8172-B5DE745C3329" />
+    <Project Path="tree_algo/core/modules/tree.vcxproj" Id="84305C13-36A3-49F7-8172-B5DE745C3329" />
   </Folder>
   <Folder Name="/graph_algo/">
-    <Project Path="graph_algo/core/modules/basic_algo/basic_algo.vcxproj" Id="9f3ceeb9-cadf-4d3e-8852-c3e598deef21" />
-    <Project Path="graph_algo/core/modules/graph/graph.vcxproj" Id="43595136-dd95-4096-9595-93a0321717eb" />
-    <Project Path="graph_algo/core/modules/mst/mst.vcxproj" Id="d46a80b4-c525-4357-98d7-6dcf3e4dbce8" />
-    <Project Path="graph_algo/core/modules/short_paths/short_paths.vcxproj" Id="c9a887e6-e323-4e7d-9466-9511528f99c3" />
-    <Project Path="graph_algo/core/modules/tests/ga_tests.vcxproj" Id="1b2145a4-8979-4684-8415-b6c74277c410" />
+    <Project Path="graph_algo/core/modules/graph.graphs.vcxproj" Id="e61060e1-24a6-476b-a34c-2fd4ebcf39aa" />
   </Folder>
   <Folder Name="/foundation_algo/">
-    <Project Path="foundation_algo/core/modules/foundation/foundation.vcxproj" Id="6888d479-6526-492a-b6cc-ef821999cd0e" />
+    <Project Path="foundation_algo/core/modules/foundation.set.vcxproj" Id="8b5f1837-a812-49ea-811e-89ef234e05de" />
   </Folder>
   <Folder Name="/combinatorics_algo/">
-    <Project Path="combinatorics_algo/core/modules/combinatorics/combinatorics.vcxproj" Id="807b2aae-3a07-4640-91fa-3aed05ce3e74" />
+    <Project Path="combinatorics_algo/core/modules/enumeration/combinatorics.enumeration.vcxproj" Id="807b2aae-3a07-4640-91fa-3aed05ce3e74" />
+    <Project Path="combinatorics_algo/core/modules/generation/combinatorics.generation.vcxproj" Id="042c961f-ecc3-4108-8809-d6a8ec5c7fa3" />
+    <Project Path="combinatorics_algo/core/modules/search/combinatorics.search.vcxproj" Id="8124a447-fac6-4afa-86e2-7fcdddfd7e43" />
   </Folder>
   <Folder Name="/numerics_algo/">
-    <Project Path="numerics_algo/core/modules/numerics/numerics.vcxproj" Id="ae935cec-d119-487a-a3b2-a10ee140662c" />
+    <Project Path="numerics_algo/core/modules/numerics.vcxproj" Id="ae935cec-d119-487a-a3b2-a10ee140662c" />
+  </Folder>
+  <Folder Name="/unit_tests/" />
+  <Folder Name="/unit_tests/foundation_algo_tests/">
+    <Project Path="foundation_algo/core/modules/tests/fo_tests.vcxproj" Id="bf32d839-449c-49ba-9b4e-852d15fb4eb9" />
+  </Folder>
+  <Folder Name="/unit_tests/sort_algo_tests/">
+    <Project Path="sort_algo/core/modules/tests/sa_tests.vcxproj" Id="e5555555-5555-4555-8555-555555555555" />
+  </Folder>
+  <Folder Name="/unit_tests/search_algo_tests/">
+    <Project Path="search_algo/core/modules/tests/se_tests.vcxproj" Id="8c66bc19-e176-4049-a4e3-cee357259d95" />
+  </Folder>
+  <Folder Name="/unit_tests/graph_algo_tests/">
+    <Project Path="graph_algo/core/modules/tests/ga_tests.vcxproj" Id="1b2145a4-8979-4684-8415-b6c74277c410" />
+  </Folder>
+  <Folder Name="/unit_tests/combinatorics_algo_tests/">
+    <Project Path="combinatorics_algo/core/modules/tests/cb_tests.vcxproj" Id="b6cea5ee-adb1-48e3-9ac7-7169565f98d4" />
+  </Folder>
+  <Folder Name="/unit_tests/numerics_algo_tests/">
+    <Project Path="numerics_algo/core/modules/tests/nu_tests.vcxproj" Id="e3b64754-fbfe-4b72-95b5-687487e79496" />
+  </Folder>
+  <Folder Name="/unit_tests/tree_algo_tests/">
+    <Project Path="tree_algo/core/modules/tests/tr_tests.vcxproj" Id="412a3d7a-a56d-417b-ae10-fc9041c55675" />
   </Folder>
 </Solution>

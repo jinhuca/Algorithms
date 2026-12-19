@@ -23,8 +23,12 @@ qt_policy(SET QTP0004 NEW)
 # Studio module library + QML module (URI FoundationStudio), linkable into the standalone exe
 # below or the Algorithms umbrella app.
 qt_add_library(foundationstudio STATIC
-    PlaceholderController.cpp
-    PlaceholderController.h
+    FoundationController.cpp
+    FoundationController.h
+    RelationController.cpp
+    RelationController.h
+    FunctionController.cpp
+    FunctionController.h
 )
 qt_add_qml_module(foundationstudio
     URI FoundationStudio
@@ -32,6 +36,12 @@ qt_add_qml_module(foundationstudio
     QML_FILES
         qml/Main.qml
         qml/FoundationRoot.qml
+        qml/HomePage.qml
+        qml/VisualizerPage.qml
+        qml/RelationsPage.qml
+        qml/FunctionPage.qml
+        qml/PracticePage.qml
+        qml/KnowledgePage.qml
     RESOURCES
         fo_logo.svg
 )

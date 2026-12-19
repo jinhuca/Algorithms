@@ -5,13 +5,13 @@ module;
 // ordering: it works on unsorted data. O(n) comparisons worst / average, O(1) best
 // (a match at the front). Emits a `probe` per element and a `found` / `not_found`, so
 // a visualizer sweeps a cursor along the array.
-export module se.sequential_searches.linear;
+export module algorithms.search.sequential_searches.linear;
 
 import std;
-import se.seq;
-import se.trace;
+import algorithms.search.seq;
+import algorithms.search.trace;
 
-export namespace se {
+export namespace algorithms::search {
   template <searchable R, typename Compare = less>
   index linear_search(const R& data, const std::ranges::range_value_t<R>& target,
     Compare cmp = {}, const tracer& trace = ignore) {
@@ -27,4 +27,4 @@ export namespace se {
     trace({.kind = evt::not_found, .line = 3});
     return nil;
   }
-}  // namespace se
+}  // namespace algorithms::search

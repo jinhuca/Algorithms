@@ -6,13 +6,13 @@ module;
 // compares + swaps during each sift-down and marks each element settled as it lands
 // at the end — so a visualizer shows the heap draining into the sorted tail.
 
-export module sa.efficient_sorts.heap;
+export module algorithms.sort.efficient_sorts.heap;
 
 import std;
-import sa.seq;
-import sa.trace;
+import algorithms.sort.seq;
+import algorithms.sort.trace;
 
-export namespace sa {
+export namespace algorithms::sort {
   namespace detail {
     // Restore the max-heap property at `root` within the heap a[0..n). Uses the
     // comparator as "<", so the largest element bubbles to the top.
@@ -50,4 +50,4 @@ export namespace sa {
     }
     trace({.kind = evt::mark_sorted, .i = 0, .line = 3});
   }
-}  // namespace sa
+}  // namespace algorithms::sort

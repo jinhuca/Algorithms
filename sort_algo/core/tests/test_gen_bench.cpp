@@ -1,5 +1,5 @@
-// Dependency-free tests for the benchmark foundation: sa::gen (synthetic array
-// generators) and sa::bench (timing harness + op-counters). No test framework, so
+// Dependency-free tests for the benchmark foundation: algorithms::sort::gen (synthetic array
+// generators) and algorithms::sort::bench (timing harness + op-counters). No test framework, so
 // it builds anywhere; exits non-zero if any check fails.
 
 #include <algorithm>
@@ -22,7 +22,7 @@ static int failures = 0;
     } while (0)
 
 int main() {
-    using namespace sa;
+    using namespace algorithms::sort;
 
     // ---- sorted / reversed shapes ----
     {
@@ -86,7 +86,7 @@ int main() {
     {
         auto v = gen::reversed(16);             // worst case -> lots of compares/swaps
         bench::counters c;
-        bubble_sort(v, sa::less{}, bench::count_into(c));
+        bubble_sort(v, algorithms::sort::less{}, bench::count_into(c));
         CHECK(c.compare > 0);
         CHECK(c.swap > 0);
         CHECK(c.writes() == c.swap * 2);        // bubble only swaps, no overwrites

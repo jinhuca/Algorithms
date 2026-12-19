@@ -1,49 +1,72 @@
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Layouts
 import TreeStudio
 import UiKit
 
-// Tree Algorithm Studio content (skeleton). Chrome-free, like the other studios'
-// Roots, so the Algorithms umbrella can host it. Exposes `pageTitle` + `titleControls`
-// (none yet) for the umbrella title bar.
+// Tree Algorithm Studio content, chrome-free like the other studios' Roots so the Algorithms
+// umbrella can host it. Exposes `page`, `pageTitle`, `goHome()`, `titleControls`, `iconSource`
+// and `version` for the host title bar — same contract as the other Roots.
 Item {
     id: root
-    property string pageTitle: "Tree Algorithm Studio"
+
     property Component titleControls: null
-
-    // Identity shown in the host (umbrella) title bar when this studio is active.
-    // (QML constant mirroring the project version; not the build-stamped version.h.)
     readonly property string iconSource: "qrc:/qt/qml/TreeStudio/tr_logo.svg"
-    readonly property string version: "0.1.0"
+    readonly property string version: "0.2.0"
 
-    PlaceholderController { id: ctl }
+    property string page: "home"
+    function goHome()        { root.page = "home"; }
+    function showTree()      { root.page = "tree"; }
+    function showHeap()      { root.page = "heap"; }
+    function showRange()     { root.page = "range"; }
+    function showTrie()      { root.page = "trie"; }
+    function showKnowledge() { root.page = "knowledge"; }
 
-    ColumnLayout {
-        anchors.centerIn: parent
-        spacing: 16
-        width: Math.min(560, root.width - 96)
+    readonly property string pageTitle:
+          page === "tree"      ? "Binary Search Tree / AVL"
+        : page === "heap"      ? "Binary Heap"
+        : page === "range"     ? "Range Queries"
+        : page === "trie"      ? "Trie"
+        : page === "knowledge" ? "Tree Reference"
+        :                        "Tree Algorithm Studio"
 
-        Image {
-            source: "qrc:/qt/qml/TreeStudio/tr_logo.svg"
-            Layout.preferredWidth: 88; Layout.preferredHeight: 88
-            Layout.alignment: Qt.AlignHCenter
-            sourceSize.width: 176; sourceSize.height: 176
-            fillMode: Image.PreserveAspectFit; smooth: true
-        }
-        Label {
-            text: ctl.studioName + " Algorithm Studio"
-            color: UiPalette.textPrimary
-            font.pixelSize: 26; font.bold: true
-            Layout.alignment: Qt.AlignHCenter
-        }
-        Label {
-            text: "Skeleton studio — the core is wired in; workspaces are coming soon."
-            color: UiPalette.textMuted
-            font.pixelSize: 14
-            horizontalAlignment: Text.AlignHCenter
-            wrapMode: Text.WordWrap
-            Layout.fillWidth: true
-        }
+    TreeController { id: engine }
+
+    HomePage {
+        anchors.fill: parent
+        visible: root.page === "home"
+        studioName: engine.studioName
+        onTreeRequested: root.showTree()
+        onHeapRequested: root.showHeap()
+        onRangeRequested: root.showRange()
+        onTrieRequested: root.showTrie()
+        onKnowledgeRequested: root.showKnowledge()
+    }
+    TreePage {
+        anchors.fill: parent
+        visible: root.page === "tree"
+        ctl: engine
+        onHomeRequested: root.goHome()
+    }
+    HeapPage {
+        anchors.fill: parent
+        visible: root.page === "heap"
+        ctl: engine
+        onHomeRequested: root.goHome()
+    }
+    RangePage {
+        anchors.fill: parent
+        visible: root.page === "range"
+        ctl: engine
+        onHomeRequested: root.goHome()
+    }
+    TriePage {
+        anchors.fill: parent
+        visible: root.page === "trie"
+        ctl: engine
+        onHomeRequested: root.goHome()
+    }
+    KnowledgePage {
+        anchors.fill: parent
+        visible: root.page === "knowledge"
+        onHomeRequested: root.goHome()
     }
 }

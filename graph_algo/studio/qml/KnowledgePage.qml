@@ -20,6 +20,34 @@ Item {
 
     KnowledgeContent { id: kb }
 
+    // ---- Typography & colour placeholders -------------------------------------
+    // The single place to restyle the Knowledge article without touching the
+    // delegates below. Override these to pin custom fonts/colours.
+    //   • Font FAMILY left "" ⇒ the application default font (so "" is a safe
+    //     no-op); set e.g. "Inter", "Cascadia Code".
+    //   • COLOURS default to the active Theme, so leaving them follows the
+    //     light/dark picker; assign a literal colour to pin one.
+    // NOTE: the body is kept as Markdown (textFormat: MarkdownText), so one base
+    // font/colour applies — Markdown still owns bold/italic, heading sizing, and
+    // the code-span monospace face. `headingFontFamily` therefore styles the
+    // article title; `monoFontFamily` is reserved for a future RichText path and
+    // is not yet wired.
+    QtObject {
+        id: kbStyle
+        // fonts ("" ⇒ application default)
+        property string bodyFontFamily:    ""
+        property string headingFontFamily: ""
+        property string monoFontFamily:    ""   // reserved: code spans need RichText
+        property int    bodyFontSize:    14
+        property int    titleFontSize:   24
+        property int    summaryFontSize: 12
+        // colours (Theme.* ⇒ follow the active light/dark theme)
+        property color bodyColor:    Theme.textPrimary
+        property color titleColor:   Theme.textPrimary
+        property color summaryColor: Theme.textMuted
+        property color linkColor:    Theme.accent   // article body link colour
+    }
+
     property string query: ""
     property string currentId: ""
     property var current: page.topicById(page.currentId)
@@ -201,8 +229,9 @@ Item {
                         spacing: 10
                         Label {
                             text: page.current ? (page.current.glyph + "  " + page.current.title) : ""
-                            color: Theme.textPrimary
-                            font.pixelSize: 24; font.bold: true
+                            color: kbStyle.titleColor
+                            font.family: kbStyle.headingFontFamily
+                            font.pixelSize: kbStyle.titleFontSize; font.bold: true
                             Layout.fillWidth: true
                             wrapMode: Text.WordWrap
                         }
@@ -223,8 +252,9 @@ Item {
                         Layout.fillWidth: true
                         visible: !!page.current
                         text: page.current ? (page.current.category + "  ·  " + page.current.source) : ""
-                        color: Theme.textMuted
-                        font.pixelSize: 12
+                        color: kbStyle.summaryColor
+                        font.family: kbStyle.bodyFontFamily
+                        font.pixelSize: kbStyle.summaryFontSize
                         wrapMode: Text.WrapAnywhere
                     }
 
@@ -255,9 +285,10 @@ Item {
                         text: page.current ? page.current.body : ""
                         textFormat: Text.MarkdownText
                         wrapMode: Text.WordWrap
-                        color: Theme.textPrimary
-                        linkColor: Theme.accent
-                        font.pixelSize: 14
+                        color: kbStyle.bodyColor
+                        linkColor: kbStyle.linkColor
+                        font.family: kbStyle.bodyFontFamily
+                        font.pixelSize: kbStyle.bodyFontSize
                         onLinkActivated: (link) => Qt.openUrlExternally(link)
                     }
 

@@ -45,7 +45,7 @@
 #include "../graph/graph.hpp"
 #include "../graph/trace.hpp"
 
-namespace ga {
+namespace algorithms::graph {
   template <graph_like G>
   std::vector<weight_t<G>> dijkstra(const G& g, vertex src,
     std::vector<vertex>* parent = nullptr,
@@ -89,4 +89,4 @@ namespace ga {
     if(parent) *parent = std::move(par);
     return dist;
   }
-}  // namespace ga
+}  // namespace algorithms::graph

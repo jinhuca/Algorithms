@@ -13,7 +13,7 @@
 #  error "sa core requires a C++20 compiler (GCC >= 11)."
 #endif
 
-// sa::trace — the instrumentation hook that connects the sort algorithms to a
+// algorithms::sort::trace — the instrumentation hook that connects the sort algorithms to a
 // visualizer, mirroring ga::trace in the graph studio.
 //
 // Every algorithm takes an optional `tracer` callback and emits a `step` at each
@@ -51,7 +51,7 @@
 #include <vector>
 #include "seq.hpp"
 
-namespace sa {
+namespace algorithms::sort {
   enum class evt {
     compare,        // comparing a[i] with a[j]
     swap,           // a[i] and a[j] exchanged
@@ -85,4 +85,4 @@ namespace sa {
     if constexpr(std::is_arithmetic_v<T>) return static_cast<double>(x);
     else return 0.0;
   }
-}  // namespace sa
+}  // namespace algorithms::sort

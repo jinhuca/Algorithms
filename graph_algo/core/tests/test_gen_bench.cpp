@@ -1,5 +1,5 @@
-// Dependency-free tests for the benchmark foundation: ga::gen (synthetic graph
-// generators) and ga::bench (timing harness + op-counters). No test framework,
+// Dependency-free tests for the benchmark foundation: algorithms::graph::gen (synthetic graph
+// generators) and algorithms::graph::bench (timing harness + op-counters). No test framework,
 // so it builds anywhere; exits non-zero if any check fails.
 
 #include <algorithm>
@@ -25,8 +25,8 @@ static int failures = 0;
 // Canonical dump of every out-edge as (u, v, weight), sorted — for comparing two
 // graphs for exact equality (topology + weights).
 template <typename W>
-static std::vector<std::tuple<ga::vertex, ga::vertex, W>> dump(const ga::graph<W>& g) {
-    std::vector<std::tuple<ga::vertex, ga::vertex, W>> es;
+static std::vector<std::tuple<algorithms::graph::vertex, algorithms::graph::vertex, W>> dump(const algorithms::graph::graph<W>& g) {
+    std::vector<std::tuple<algorithms::graph::vertex, algorithms::graph::vertex, W>> es;
     for (auto u : g.vertices())
         for (const auto& e : g.out(u)) es.emplace_back(e.from, e.to, e.weight);
     std::sort(es.begin(), es.end());
@@ -34,7 +34,7 @@ static std::vector<std::tuple<ga::vertex, ga::vertex, W>> dump(const ga::graph<W
 }
 
 int main() {
-    using namespace ga;
+    using namespace algorithms::graph;
 
     // ---- complete(n) ----
     {
@@ -90,11 +90,11 @@ int main() {
     // ---- generated graphs run through the real algorithms ----
     {
         auto g = gen::random_gnm<double>(80, 240, false, 5, 1.0, 10.0);
-        auto parent = ga::bfs(g, 0);
+        auto parent = algorithms::graph::bfs(g, 0);
         CHECK(parent.size() == 80);
         CHECK(parent[0] == 0);
-        std::vector<ga::vertex> dpar;
-        auto dist = ga::dijkstra(g, 0, &dpar);
+        std::vector<algorithms::graph::vertex> dpar;
+        auto dist = algorithms::graph::dijkstra(g, 0, &dpar);
         CHECK(dist.size() == 80);
         CHECK(dist[0] == 0.0);
     }
@@ -103,7 +103,7 @@ int main() {
     {
         auto g = gen::grid<double>(40, 40);                 // 1600 vertices
         auto r = bench::time_it([&] {
-            auto p = ga::bfs(g, 0);
+            auto p = algorithms::graph::bfs(g, 0);
             bench::do_not_optimize(p);
         }, /*runs=*/4, /*warmup=*/1);
         CHECK(r.runs == 4);
@@ -116,7 +116,7 @@ int main() {
     {
         auto g = gen::complete<double>(10);
         bench::counters c;
-        ga::bfs(g, 0, bench::count_into(c));
+        algorithms::graph::bfs(g, 0, bench::count_into(c));
         CHECK(c.visit_vertex == 10);                        // each vertex visited once
         CHECK(c.discover_vertex == 10);                     // each discovered once
         CHECK(c.total > 0);

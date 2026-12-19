@@ -13,11 +13,11 @@
 #include <ga/short_paths/bellman_ford.hpp>
 #include <ga/short_paths/dijkstra.hpp>
 
-// The concrete ga::graph satisfies the graph_like concept the algorithms require,
+// The concrete algorithms::graph::graph satisfies the graph_like concept the algorithms require,
 // for any weight type; weight_t recovers the edge weight type.
-static_assert(ga::graph_like<ga::graph<double>>);
-static_assert(ga::graph_like<ga::graph<int>>);
-static_assert(std::is_same_v<ga::weight_t<ga::graph<int>>, int>);
+static_assert(algorithms::graph::graph_like<algorithms::graph::graph<double>>);
+static_assert(algorithms::graph::graph_like<algorithms::graph::graph<int>>);
+static_assert(std::is_same_v<algorithms::graph::weight_t<algorithms::graph::graph<int>>, int>);
 
 static int failures = 0;
 #define CHECK(cond)                                                       \
@@ -34,7 +34,7 @@ int main() {
     //   |               |
     //   4               1
     //    \--- 3 ---2----/
-    ga::graph<int> g(4, /*directed=*/false);
+    algorithms::graph::graph<int> g(4, /*directed=*/false);
     g.add_edge(0, 1, 1);
     g.add_edge(1, 2, 1);
     g.add_edge(0, 3, 4);
@@ -46,8 +46,8 @@ int main() {
 
     // --- BFS from 0: tree distances by levels, and the tracer fires. ---
     int visited = 0;
-    auto parent = ga::bfs(g, 0, [&](const ga::step& s) {
-        if (s.kind == ga::evt::visit_vertex) ++visited;
+    auto parent = algorithms::graph::bfs(g, 0, [&](const algorithms::graph::step& s) {
+        if (s.kind == algorithms::graph::evt::visit_vertex) ++visited;
     });
     CHECK(visited == 4);                 // every vertex visited once
     CHECK(parent[0] == 0);               // root
@@ -56,10 +56,10 @@ int main() {
     CHECK(parent[3] == 0);               // BFS ignores weights: 0->3 directly
 
     // --- Dijkstra from 0: shortest paths respect weights. ---
-    std::vector<ga::vertex> dpar;
+    std::vector<algorithms::graph::vertex> dpar;
     int relaxations = 0;
-    auto dist = ga::dijkstra(g, 0, &dpar, [&](const ga::step& s) {
-        if (s.kind == ga::evt::relax_edge) ++relaxations;
+    auto dist = algorithms::graph::dijkstra(g, 0, &dpar, [&](const algorithms::graph::step& s) {
+        if (s.kind == algorithms::graph::evt::relax_edge) ++relaxations;
     });
     CHECK(dist[0] == 0);
     CHECK(dist[1] == 1);
@@ -70,17 +70,17 @@ int main() {
 
     // --- DFS from 0: every vertex reached, valid parent tree, tracer fires. ---
     int finished = 0;
-    auto fpar = ga::dfs(g, 0, [&](const ga::step& s) {
-        if (s.kind == ga::evt::finish_vertex) ++finished;
+    auto fpar = algorithms::graph::dfs(g, 0, [&](const algorithms::graph::step& s) {
+        if (s.kind == algorithms::graph::evt::finish_vertex) ++finished;
     });
     CHECK(finished == 4);
     CHECK(fpar[0] == 0);
-    for (int v = 1; v < 4; ++v) CHECK(fpar[v] != ga::nil);   // all reachable
+    for (int v = 1; v < 4; ++v) CHECK(fpar[v] != algorithms::graph::nil);   // all reachable
 
     // --- Bellman-Ford matches Dijkstra on non-negative weights. ---
-    std::vector<ga::vertex> bpar;
+    std::vector<algorithms::graph::vertex> bpar;
     bool ok = false;
-    auto bdist = ga::bellman_ford(g, 0, &bpar, &ok);
+    auto bdist = algorithms::graph::bellman_ford(g, 0, &bpar, &ok);
     CHECK(ok);                           // no negative cycle
     CHECK(bdist[0] == 0);
     CHECK(bdist[1] == 1);
@@ -89,16 +89,16 @@ int main() {
 
     // --- Kruskal MST: picks 0-1(1), 1-2(1), 2-3(2); rejects 0-3(4). ---
     int kTreeEdges = 0;
-    auto kw = ga::kruskal(g, [&](const ga::step& s) {
-        if (s.kind == ga::evt::tree_edge) ++kTreeEdges;
+    auto kw = algorithms::graph::kruskal(g, [&](const algorithms::graph::step& s) {
+        if (s.kind == algorithms::graph::evt::tree_edge) ++kTreeEdges;
     });
     CHECK(kw == 4);                      // total MST weight
     CHECK(kTreeEdges == 3);              // n-1 edges for a connected graph
 
     // --- Prim MST from 0: same tree / weight, grown from the source. ---
     int pTreeEdges = 0;
-    auto pw = ga::prim(g, 0, [&](const ga::step& s) {
-        if (s.kind == ga::evt::tree_edge) ++pTreeEdges;
+    auto pw = algorithms::graph::prim(g, 0, [&](const algorithms::graph::step& s) {
+        if (s.kind == algorithms::graph::evt::tree_edge) ++pTreeEdges;
     });
     CHECK(pw == 4);
     CHECK(pTreeEdges == 3);

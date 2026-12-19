@@ -96,7 +96,7 @@ Item {
         }
 
         GridLayout {
-            columns: 3
+            columns: 4
             rowSpacing: 24
             columnSpacing: 24
             Layout.alignment: Qt.AlignHCenter

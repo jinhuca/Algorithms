@@ -4,7 +4,7 @@
 #include <QQuaternion>
 #include <QVector3D>
 
-namespace ga::studio {
+namespace algorithms::graph::studio {
 
 void GraphInstanceTable::setEntries(const QList<double>& flat) {
     constexpr int stride = 14;   // px,py,pz, sx,sy,sz, qw,qx,qy,qz, r,g,b,a
@@ -33,4 +33,4 @@ QByteArray GraphInstanceTable::getInstanceBuffer(int* instanceCount) {
     return m_buffer;
 }
 
-}  // namespace ga::studio
+}  // namespace algorithms::graph::studio

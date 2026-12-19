@@ -15,7 +15,7 @@
 #include <sa/efficient_sorts/quick.hpp>
 #include <sa/advanced_sorts/shell.hpp>
 
-namespace sa::studio {
+namespace algorithms::sort::studio {
 
 namespace {
     // One element: the key we sort by + its original position (0-based). A key-only
@@ -31,15 +31,15 @@ namespace {
 
     void sortWith(const QString& algo, std::vector<Item>& v) {
         ByKey cmp;
-        if (algo == QStringLiteral("Selection"))      sa::selection_sort(v, cmp);
-        else if (algo == QStringLiteral("Insertion")) sa::insertion_sort(v, cmp);
-        else if (algo == QStringLiteral("Cocktail"))  sa::cocktail_sort(v, cmp);
-        else if (algo == QStringLiteral("Cycle"))     sa::cycle_sort(v, cmp);
-        else if (algo == QStringLiteral("Merge"))     sa::merge_sort(v, cmp);
-        else if (algo == QStringLiteral("Quick"))     sa::quick_sort(v, cmp);
-        else if (algo == QStringLiteral("Heap"))      sa::heap_sort(v, cmp);
-        else if (algo == QStringLiteral("Shell"))     sa::shell_sort(v, cmp);
-        else                                          sa::bubble_sort(v, cmp);
+        if (algo == QStringLiteral("Selection"))      algorithms::sort::selection_sort(v, cmp);
+        else if (algo == QStringLiteral("Insertion")) algorithms::sort::insertion_sort(v, cmp);
+        else if (algo == QStringLiteral("Cocktail"))  algorithms::sort::cocktail_sort(v, cmp);
+        else if (algo == QStringLiteral("Cycle"))     algorithms::sort::cycle_sort(v, cmp);
+        else if (algo == QStringLiteral("Merge"))     algorithms::sort::merge_sort(v, cmp);
+        else if (algo == QStringLiteral("Quick"))     algorithms::sort::quick_sort(v, cmp);
+        else if (algo == QStringLiteral("Heap"))      algorithms::sort::heap_sort(v, cmp);
+        else if (algo == QStringLiteral("Shell"))     algorithms::sort::shell_sort(v, cmp);
+        else                                          algorithms::sort::bubble_sort(v, cmp);
     }
 }  // namespace
 
@@ -98,4 +98,4 @@ void StabilityController::recompute() {
     emit resultChanged();
 }
 
-}  // namespace sa::studio
+}  // namespace algorithms::sort::studio

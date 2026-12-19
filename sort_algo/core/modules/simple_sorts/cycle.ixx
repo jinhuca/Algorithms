@@ -9,13 +9,13 @@ module;
 // and an `overwrite` for every (minimal) placement — so the visualizer shows items
 // hopping straight to their home.
 
-export module sa.simple_sorts.cycle;
+export module algorithms.sort.simple_sorts.cycle;
 
 import std;
-import sa.seq;
-import sa.trace;
+import algorithms.sort.seq;
+import algorithms.sort.trace;
 
-export namespace sa {
+export namespace algorithms::sort {
   template <typename R, typename Compare = less>
     requires sortable<R, Compare>
   void cycle_sort(R& data, Compare cmp = {}, const tracer& trace = ignore) {
@@ -56,4 +56,4 @@ export namespace sa {
     }
     if(n > 0) trace({.kind = evt::mark_sorted, .i = 0, .line = 0});
   }
-}  // namespace sa
+}  // namespace algorithms::sort

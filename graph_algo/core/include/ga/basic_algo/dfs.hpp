@@ -51,7 +51,7 @@
 #include "../graph/graph.hpp"
 #include "../graph/trace.hpp"
 
-namespace ga {
+namespace algorithms::graph {
 
   template <graph_like G>
   std::vector<vertex> dfs(const G& g, vertex src, const tracer& trace = ignore) {
@@ -96,4 +96,4 @@ namespace ga {
     return parent;
   }
 
-}  // namespace ga
+}  // namespace algorithms::graph

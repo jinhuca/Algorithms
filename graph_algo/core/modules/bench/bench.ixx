@@ -1,20 +1,20 @@
 module;
 
-// ga::bench — a tiny timing harness + op-counters for benchmarking algorithms.
+// algorithms::graph::bench — a tiny timing harness + op-counters for benchmarking algorithms.
 //
 // time_it() runs a callable `warmup` times (untimed) then `runs` times (timed)
 // and returns min / median / mean / stddev in milliseconds. do_not_optimize()
 // keeps the compiler from eliding a result that is otherwise unused.
 //
 // IMPORTANT: a timed run must call the algorithm WITHOUT a tracer (the default
-// ga::ignore) — recording steps would dominate the measurement. The counting
+// algorithms::graph::ignore) — recording steps would dominate the measurement. The counting
 // tracer here is for a SEPARATE, untimed run only.
-export module ga.bench;
+export module algorithms.graph.bench;
 import std;
 
-import ga.trace;
+import algorithms.graph.trace;
 
-export namespace ga {
+export namespace algorithms::graph {
 namespace bench {
 
   // Keep `value` observably "used" so the optimizer can't delete the work that
@@ -124,4 +124,4 @@ namespace bench {
   }
 
 }  // namespace bench
-}  // namespace ga
+}  // namespace algorithms::graph

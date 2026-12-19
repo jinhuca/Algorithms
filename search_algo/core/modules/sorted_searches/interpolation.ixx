@@ -6,12 +6,12 @@ module;
 // middle). O(log log n) on uniform data, but degrades toward O(n) on skewed data (e.g.
 // gaussian / clustered gaps) — a good contrast to binary search's guaranteed O(log n).
 // Uses value_of() for the arithmetic, so it is meant for numeric element types.
-export module se.sorted_searches.interpolation;
+export module algorithms.search.sorted_searches.interpolation;
 import std;
-import se.seq;
-import se.trace;
+import algorithms.search.seq;
+import algorithms.search.trace;
 
-export namespace se {
+export namespace algorithms::search {
   template <sorted_searchable R, typename Compare = less>
   index interpolation_search(const R& data, const std::ranges::range_value_t<R>& target,
     Compare cmp = {}, const tracer& trace = ignore) {
@@ -60,4 +60,4 @@ export namespace se {
     trace({.kind = evt::not_found, .line = 7});
     return nil;
   }
-}  // namespace se
+}  // namespace algorithms::search

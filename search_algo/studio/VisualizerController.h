@@ -17,7 +17,7 @@
 // found). The controller drives it as it replays a recorded search trace; QML binds a
 // Repeater to it so only the changed bars repaint. Unlike the sort studio the values
 // never change (a search only reads), so only the per-bar state moves.
-namespace se::studio {
+namespace algorithms::search::studio {
 
 class BarModel : public QAbstractListModel {
     Q_OBJECT
@@ -78,8 +78,8 @@ private:
 };
 
 // QML-facing controller for the Search Visualizer. Generates a sorted array (via
-// se::gen), picks a target, records the chosen search's trace (a std::vector<se::step>)
-// by running the real se::core algorithm with a recording tracer, and replays that
+// algorithms::search::gen), picks a target, records the chosen search's trace (a std::vector<algorithms::search::step>)
+// by running the real algorithms::search::core algorithm with a recording tracer, and replays that
 // timeline — forward, backward, seek — mapping each step to per-bar visual state and a
 // sliding lo/hi window. Running = replaying a precomputed trace, so stepping backward
 // is trivial.
@@ -200,7 +200,7 @@ private:
     std::vector<double> m_array;      // the (sorted) array being searched
     double m_target = 0.0;
     bool m_customTarget = false;
-    std::vector<se::step> m_steps;    // recorded timeline
+    std::vector<algorithms::search::step> m_steps;    // recorded timeline
     int m_cursor = -1;                // -1 = before the first step
     int m_probes = 0;
     int m_remaining = 0;
@@ -211,4 +211,4 @@ private:
     int m_stepLine = -1;
 };
 
-}  // namespace se::studio
+}  // namespace algorithms::search::studio

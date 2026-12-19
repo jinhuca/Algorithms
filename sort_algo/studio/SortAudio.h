@@ -5,7 +5,7 @@
 
 class QAudioSink;   // global Qt type — stays outside the studio namespace
 
-namespace sa::studio {
+namespace algorithms::sort::studio {
 
 class ToneSource;   // internal helper, defined in SortAudio.cpp
 
@@ -39,4 +39,4 @@ private:
     ToneSource* m_tone = nullptr;
 };
 
-}  // namespace sa::studio
+}  // namespace algorithms::sort::studio

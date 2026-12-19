@@ -1,49 +1,81 @@
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Layouts
 import NumericsStudio
 import UiKit
 
-// Numerics Algorithm Studio content (skeleton). Chrome-free, like the other studios'
-// Roots, so the Algorithms umbrella can host it. Exposes `pageTitle` + `titleControls`
-// (none yet) for the umbrella title bar.
+// Numerics Algorithm Studio content, chrome-free like the other studios' Roots so the
+// Algorithms umbrella can host it. Exposes `page`, `pageTitle`, `goHome()`, `titleControls`,
+// `iconSource` and `version` for the host title bar — same contract as the other Roots.
 Item {
     id: root
-    property string pageTitle: "Numerics Algorithm Studio"
+
     property Component titleControls: null
-
-    // Identity shown in the host (umbrella) title bar when this studio is active.
-    // (QML constant mirroring the project version; not the build-stamped version.h.)
     readonly property string iconSource: "qrc:/qt/qml/NumericsStudio/nu_logo.svg"
-    readonly property string version: "0.1.0"
+    readonly property string version: "0.2.0"
 
-    PlaceholderController { id: ctl }
+    property string page: "home"
+    function goHome()          { root.page = "home"; }
+    function showPrimes()      { root.page = "primes"; }
+    function showRoots()       { root.page = "roots"; }
+    function showIntegration() { root.page = "integration"; }
+    function showTheory()      { root.page = "theory"; }
+    function showLinalg()      { root.page = "linalg"; }
+    function showKnowledge()   { root.page = "knowledge"; }
 
-    ColumnLayout {
-        anchors.centerIn: parent
-        spacing: 16
-        width: Math.min(560, root.width - 96)
+    readonly property string pageTitle:
+          page === "primes"      ? "Primes & Factorization"
+        : page === "roots"       ? "Root Finder"
+        : page === "integration" ? "Integration"
+        : page === "theory"      ? "Number Theory Calculator"
+        : page === "linalg"      ? "Linear Algebra"
+        : page === "knowledge"   ? "Numerics Reference"
+        :                          "Numerics Algorithm Studio"
 
-        Image {
-            source: "qrc:/qt/qml/NumericsStudio/nu_logo.svg"
-            Layout.preferredWidth: 88; Layout.preferredHeight: 88
-            Layout.alignment: Qt.AlignHCenter
-            sourceSize.width: 176; sourceSize.height: 176
-            fillMode: Image.PreserveAspectFit; smooth: true
-        }
-        Label {
-            text: ctl.studioName + " Algorithm Studio"
-            color: UiPalette.textPrimary
-            font.pixelSize: 26; font.bold: true
-            Layout.alignment: Qt.AlignHCenter
-        }
-        Label {
-            text: "Skeleton studio — the core is wired in; workspaces are coming soon."
-            color: UiPalette.textMuted
-            font.pixelSize: 14
-            horizontalAlignment: Text.AlignHCenter
-            wrapMode: Text.WordWrap
-            Layout.fillWidth: true
-        }
+    NumericsController { id: engine }
+
+    HomePage {
+        anchors.fill: parent
+        visible: root.page === "home"
+        studioName: engine.studioName
+        onPrimesRequested: root.showPrimes()
+        onRootsRequested: root.showRoots()
+        onIntegrationRequested: root.showIntegration()
+        onTheoryRequested: root.showTheory()
+        onLinalgRequested: root.showLinalg()
+        onKnowledgeRequested: root.showKnowledge()
+    }
+    PrimesPage {
+        anchors.fill: parent
+        visible: root.page === "primes"
+        ctl: engine
+        onHomeRequested: root.goHome()
+    }
+    RootFinderPage {
+        anchors.fill: parent
+        visible: root.page === "roots"
+        ctl: engine
+        onHomeRequested: root.goHome()
+    }
+    IntegrationPage {
+        anchors.fill: parent
+        visible: root.page === "integration"
+        ctl: engine
+        onHomeRequested: root.goHome()
+    }
+    NumberTheoryPage {
+        anchors.fill: parent
+        visible: root.page === "theory"
+        ctl: engine
+        onHomeRequested: root.goHome()
+    }
+    LinearAlgebraPage {
+        anchors.fill: parent
+        visible: root.page === "linalg"
+        ctl: engine
+        onHomeRequested: root.goHome()
+    }
+    KnowledgePage {
+        anchors.fill: parent
+        visible: root.page === "knowledge"
+        onHomeRequested: root.goHome()
     }
 }

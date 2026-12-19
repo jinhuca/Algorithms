@@ -13,7 +13,7 @@
 #  error "sa core requires a C++20 compiler (GCC >= 11)."
 #endif
 
-// sa::bench — a tiny timing harness + op-counters for benchmarking sorts, the
+// algorithms::sort::bench — a tiny timing harness + op-counters for benchmarking sorts, the
 // sort-algo analogue of ga::bench.
 //
 // time_it() runs a callable `warmup` times (untimed) then `runs` times (timed) and
@@ -21,7 +21,7 @@
 // compiler from eliding a result that is otherwise unused.
 //
 // IMPORTANT: a timed run must call the sort WITHOUT a tracer (the default
-// sa::ignore) — recording steps would dominate the measurement. The counting tracer
+// algorithms::sort::ignore) — recording steps would dominate the measurement. The counting tracer
 // here is for a SEPARATE, untimed run only, to tally comparisons / swaps / writes.
 
 #include <algorithm>
@@ -48,7 +48,7 @@
 #include <vector>
 #include "../seq/trace.hpp"
 
-namespace sa {
+namespace algorithms::sort {
   namespace bench {
     // Keep `value` observably "used" so the optimizer can't delete the work that
     // produced it (Google-Benchmark's trick). Call it on each iteration's result.
@@ -158,4 +158,4 @@ namespace sa {
       };
     }
   }  // namespace bench
-}  // namespace sa
+}  // namespace algorithms::sort

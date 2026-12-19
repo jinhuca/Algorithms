@@ -44,7 +44,7 @@
 #include "../seq/seq.hpp"
 #include "../seq/trace.hpp"
 
-namespace se {
+namespace algorithms::search {
   template <sorted_searchable R, typename Compare = less>
   index ternary_search(const R& data, const std::ranges::range_value_t<R>& target,
     Compare cmp = {}, const tracer& trace = ignore) {
@@ -99,4 +99,4 @@ namespace se {
     trace({.kind = evt::not_found, .line = 11});
     return nil;
   }
-}  // namespace se
+}  // namespace algorithms::search

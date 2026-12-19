@@ -9,7 +9,7 @@
 // cones, so the 3D view scales to large graphs without a Model (delegate) per
 // node/edge. QML computes a flat float array (14 per instance) and hands it over;
 // adding/removing/clearing is just a cheap buffer rebuild — no delegate churn.
-namespace ga::studio {
+namespace algorithms::graph::studio {
 
 class GraphInstanceTable : public QQuick3DInstancing {
     Q_OBJECT
@@ -30,4 +30,4 @@ private:
     int m_count = 0;
 };
 
-}  // namespace ga::studio
+}  // namespace algorithms::graph::studio

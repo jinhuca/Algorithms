@@ -39,11 +39,23 @@ Rectangle {
     signal themeSelected(string name)
     signal accentPickRequested()
     signal accentResetRequested()
+    signal resizeRequested(int edges)   // top-border resize grip -> win.startSystemResize
 
     MouseArea {
         anchors.fill: parent
         onPressed: bar.moveRequested()
         onDoubleClicked: bar.maximizeToggled()
+    }
+    // Resize grip along the window's top border. The window is frameless and the
+    // content-area resize handles don't reach the title bar's height, so grab the
+    // top few pixels here to resize vertically. z above the controls so the very
+    // top edge always resizes (the rest of the bar still drags the window).
+    MouseArea {
+        z: 10
+        anchors { top: parent.top; left: parent.left; right: parent.right }
+        height: 5
+        cursorShape: Qt.SizeVerCursor
+        onPressed: bar.resizeRequested(Qt.TopEdge)
     }
 
     // Hairline under the bar — separates the light (white) chrome from the content

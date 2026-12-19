@@ -13,7 +13,7 @@
 #  error "ga core requires a C++20 compiler (GCC >= 11)."
 #endif
 
-// ga::graph — a generic, index-based graph.
+// algorithms::graph::graph — a generic, index-based graph.
 //
 // Vertices are integers 0..order()-1 (cheap to use as array indices, which is
 // what graph algorithms want). Presentation data — labels, positions, colours —
@@ -25,7 +25,7 @@
 // pair of opposing directed edges so adjacency queries stay uniform.
 //
 // The algorithms (bfs/dfs/dijkstra/bellman_ford/kruskal/prim) are written against
-// the `graph_like` concept defined below — NOT ga::graph directly — so any type
+// the `graph_like` concept defined below — NOT algorithms::graph::graph directly — so any type
 // exposing the same order()/directed()/vertices()/out() interface, with edges
 // carrying from/to/weight, satisfies them and can be traversed unchanged.
 #include <algorithm>
@@ -51,7 +51,7 @@
 #include <utility>
 #include <vector>
 
-namespace ga {
+namespace algorithms::graph {
   using vertex = std::size_t;
   inline constexpr vertex nil = static_cast<vertex>(-1);   // "no vertex"
 
@@ -109,7 +109,7 @@ namespace ga {
 
   // ------------------------------------------------------------------------
   // graph_like — the C++20 concept the algorithms are generic over, so any type
-  // exposing the same interface as ga::graph<W> (not just ga::graph itself) can be
+  // exposing the same interface as algorithms::graph::graph<W> (not just algorithms::graph::graph itself) can be
   // traversed. It captures EXACTLY what bfs/dfs/dijkstra/bellman_ford/kruskal/prim
   // use: a vertex count order(), a directed() flag, a vertices() range, and for each
   // vertex a sized, RANDOM-ACCESS range of edges (dfs indexes out(u)[i] and reads
@@ -131,11 +131,11 @@ namespace ga {
 
   // The edge type a graph_like G yields from out(), and its weight type — so an
   // algorithm can name them (e.g. std::vector<weight_t<G>> dist) instead of
-  // hard-coding a template parameter W. For ga::graph<W>: edge_t = edge<W>, weight_t = W.
+  // hard-coding a template parameter W. For algorithms::graph::graph<W>: edge_t = edge<W>, weight_t = W.
   template <graph_like G>
   using edge_t =
     std::ranges::range_value_t<std::remove_cvref_t<decltype(std::declval<const G&>().out(vertex{}))>>;
   template <graph_like G>
   using weight_t = std::remove_cvref_t<decltype(std::declval<edge_t<G>>().weight)>;
 
-}  // namespace ga
+}  // namespace algorithms::graph

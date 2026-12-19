@@ -8,13 +8,13 @@ module;
 // steps (discover / visit / finish vertex, and tree_edge for the connecting
 // edge) so a visualizer can animate the tree growing. Returns the total weight;
 // on a disconnected graph it spans only the start vertex's component.
-export module ga.mst.prim;
+export module algorithms.graph.mst.prim;
 
 import std;
-import ga.graph;
-import ga.trace;
+import algorithms.graph.graph;
+import algorithms.graph.trace;
 
-export namespace ga {
+export namespace algorithms::graph {
   template <graph_like G>
   weight_t<G> prim(const G& g, vertex src, const tracer& trace = ignore) {
     using W = weight_t<G>;
@@ -54,4 +54,4 @@ export namespace ga {
     }
     return total;
   }
-}  // namespace ga
+}  // namespace algorithms::graph

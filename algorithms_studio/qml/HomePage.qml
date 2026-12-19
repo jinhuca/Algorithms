@@ -39,7 +39,7 @@ Item {
             Image {
                 source: card.iconSource
                 Layout.alignment: Qt.AlignHCenter
-                Layout.preferredWidth: 100; Layout.preferredHeight: 100
+                Layout.preferredWidth: 50; Layout.preferredHeight: 50
                 sourceSize.width: 200; sourceSize.height: 200
                 fillMode: Image.PreserveAspectFit
                 smooth: true; mipmap: true
@@ -47,7 +47,7 @@ Item {
             Label {
                 text: card.heading
                 color: UiPalette.textPrimary
-                font.pixelSize: 30; font.bold: true
+                font.pixelSize: 36; font.bold: true
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
                 elide: Text.ElideRight
@@ -82,8 +82,7 @@ Item {
 
     ColumnLayout {
         anchors.centerIn: parent
-        anchors.verticalCenterOffset: -48   // nudge the whole block up a little
-        spacing: 20
+        spacing: 30
 
         Image {
             source: "qrc:/qt/qml/Algorithms/Algorithm_Icon.svg"
@@ -110,7 +109,7 @@ Item {
             columns: 4
             rowSpacing: 24
             columnSpacing: 24
-            Layout.topMargin: 28          // extra breathing room below the header
+            Layout.topMargin: 40          // extra breathing room below the header
             Layout.alignment: Qt.AlignHCenter
 
             EntryCard {

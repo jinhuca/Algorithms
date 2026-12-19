@@ -16,7 +16,7 @@
 #  include <algorithm>
 #endif
 
-namespace ga::studio {
+namespace algorithms::graph::studio {
 
 namespace {
 #if defined(_WIN32)
@@ -164,4 +164,4 @@ void SystemMonitor::tick() {
     emit sampled();
 }
 
-}  // namespace ga::studio
+}  // namespace algorithms::graph::studio

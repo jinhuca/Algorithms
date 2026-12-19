@@ -23,8 +23,8 @@ qt_policy(SET QTP0004 NEW)
 # Studio module library + QML module (URI NumericsStudio), linkable into the standalone exe
 # below or the Algorithms umbrella app.
 qt_add_library(numericsstudio STATIC
-    PlaceholderController.cpp
-    PlaceholderController.h
+    NumericsController.cpp
+    NumericsController.h
 )
 qt_add_qml_module(numericsstudio
     URI NumericsStudio
@@ -32,6 +32,13 @@ qt_add_qml_module(numericsstudio
     QML_FILES
         qml/Main.qml
         qml/NumericsRoot.qml
+        qml/HomePage.qml
+        qml/PrimesPage.qml
+        qml/RootFinderPage.qml
+        qml/IntegrationPage.qml
+        qml/NumberTheoryPage.qml
+        qml/LinearAlgebraPage.qml
+        qml/KnowledgePage.qml
     RESOURCES
         nu_logo.svg
 )

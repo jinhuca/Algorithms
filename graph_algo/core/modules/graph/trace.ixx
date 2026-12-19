@@ -1,6 +1,6 @@
 module;
 
-// ga::trace — the instrumentation hook that connects algorithms to a visualizer.
+// algorithms::graph::trace — the instrumentation hook that connects algorithms to a visualizer.
 //
 // Every algorithm takes an optional `tracer` callback and emits a `step` at each
 // interesting moment (discovering a vertex, relaxing an edge, finishing, ...).
@@ -10,12 +10,12 @@ module;
 //
 // `step` is intentionally weight-agnostic (it carries plain vertex ids and a
 // double `value`) so a single tracer type works for every algorithm.
-export module ga.trace;
+export module algorithms.graph.trace;
 
 import std;
-import ga.graph;
+import algorithms.graph.graph;
 
-export namespace ga {
+export namespace algorithms::graph {
   enum class evt {
     discover_vertex,   // vertex first reached / enqueued (becomes "frontier")
     visit_vertex,      // vertex taken off the frontier / now "current"
@@ -40,4 +40,4 @@ export namespace ga {
 
   // Default no-op tracer, so algorithms can call the tracer unconditionally.
   inline void ignore(const step&) {}
-}  // namespace ga
+}  // namespace algorithms::graph

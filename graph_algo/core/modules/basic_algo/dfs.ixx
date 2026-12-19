@@ -12,13 +12,13 @@ module;
 // explicit stack grows on the heap instead. Each frame remembers how far u's
 // out-edges have been scanned, so descending into a child and later resuming the
 // parent reproduces the recursive trace order exactly.
-export module ga.basic_algo.dfs;
+export module algorithms.graph.basic_algo.dfs;
 import std;
 
-import ga.graph;
-import ga.trace;
+import algorithms.graph.graph;
+import algorithms.graph.trace;
 
-export namespace ga {
+export namespace algorithms::graph {
 
   template <graph_like G>
   std::vector<vertex> dfs(const G& g, vertex src, const tracer& trace = ignore) {
@@ -63,4 +63,4 @@ export namespace ga {
     return parent;
   }
 
-}  // namespace ga
+}  // namespace algorithms::graph

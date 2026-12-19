@@ -25,14 +25,14 @@
 #include <ga/short_paths/bellman_ford.hpp>
 #include <ga/short_paths/dijkstra.hpp>
 
-namespace ga::studio {
+namespace algorithms::graph::studio {
 
 // ---- algorithm + playback ------------------------------------------------
 
-ga::graph<double> VisualizerController::buildGraph(bool directed) const {
-    ga::graph<double> g(m_nodes.size(), directed);
+algorithms::graph::graph<double> VisualizerController::buildGraph(bool directed) const {
+    algorithms::graph::graph<double> g(m_nodes.size(), directed);
     for (const Edge& e : m_edges)
-        g.add_edge(static_cast<ga::vertex>(e.from), static_cast<ga::vertex>(e.to), e.w);
+        g.add_edge(static_cast<algorithms::graph::vertex>(e.from), static_cast<algorithms::graph::vertex>(e.to), e.w);
     return g;
 }
 
@@ -61,55 +61,55 @@ void VisualizerController::run(const QString& algo, int src) {
 
     QElapsedTimer timer;
     timer.start();                       // wall-clock time of the computation
-    const ga::graph<double> g = buildGraph(mst_algo ? false : m_directed);
+    const algorithms::graph::graph<double> g = buildGraph(mst_algo ? false : m_directed);
 
     // Fold the step stream into one snapshot per step.
     std::vector<Snap> snaps;
     Snap cur;
     cur.vstate.assign(n, Idle);
     cur.dist.assign(n, std::numeric_limits<double>::quiet_NaN());
-    cur.parent.assign(n, ga::nil);
+    cur.parent.assign(n, algorithms::graph::nil);
     cur.note = QStringLiteral("start at %1").arg(m_nodes[src].label);
     if (dist_algo) cur.dist[src] = 0;   // the source is distance 0 from the outset
     snaps.push_back(cur);
 
-    auto emitStep = [&](const ga::step& s) {
+    auto emitStep = [&](const algorithms::graph::step& s) {
         cur.au = cur.av = -1;
         switch (s.kind) {
-            case ga::evt::discover_vertex:
-                if (s.u < static_cast<ga::vertex>(n)) cur.vstate[s.u] = Frontier;
+            case algorithms::graph::evt::discover_vertex:
+                if (s.u < static_cast<algorithms::graph::vertex>(n)) cur.vstate[s.u] = Frontier;
                 cur.note = QStringLiteral("discover %1").arg(m_nodes[s.u].label);
                 break;
-            case ga::evt::visit_vertex:
-                if (s.u < static_cast<ga::vertex>(n)) {
+            case algorithms::graph::evt::visit_vertex:
+                if (s.u < static_cast<algorithms::graph::vertex>(n)) {
                     cur.vstate[s.u] = Current;
                     if (dist_algo) cur.dist[s.u] = s.value;
                 }
                 cur.note = QStringLiteral("visit %1").arg(m_nodes[s.u].label);
                 break;
-            case ga::evt::finish_vertex:
-                if (s.u < static_cast<ga::vertex>(n)) cur.vstate[s.u] = Settled;
+            case algorithms::graph::evt::finish_vertex:
+                if (s.u < static_cast<algorithms::graph::vertex>(n)) cur.vstate[s.u] = Settled;
                 cur.note = QStringLiteral("finish %1").arg(m_nodes[s.u].label);
                 break;
-            case ga::evt::examine_edge:
+            case algorithms::graph::evt::examine_edge:
                 cur.au = static_cast<int>(s.u); cur.av = static_cast<int>(s.v);
                 cur.note = QStringLiteral("examine %1 → %2").arg(m_nodes[s.u].label, m_nodes[s.v].label);
                 break;
-            case ga::evt::tree_edge:
+            case algorithms::graph::evt::tree_edge:
                 cur.au = static_cast<int>(s.u); cur.av = static_cast<int>(s.v);
-                if (s.v < static_cast<ga::vertex>(n)) cur.parent[s.v] = s.u;
+                if (s.v < static_cast<algorithms::graph::vertex>(n)) cur.parent[s.v] = s.u;
                 // Also record the accepted edge explicitly — Kruskal's forest
                 // can't be reconstructed from parent[] alone (see Snap::treeAccum).
                 cur.treeAccum.push_back({static_cast<int>(s.u), static_cast<int>(s.v)});
                 cur.note = QStringLiteral("tree edge %1 — %2").arg(m_nodes[s.u].label, m_nodes[s.v].label);
                 break;
-            case ga::evt::relax_edge:
+            case algorithms::graph::evt::relax_edge:
                 cur.au = static_cast<int>(s.u); cur.av = static_cast<int>(s.v);
-                if (s.v < static_cast<ga::vertex>(n)) { cur.parent[s.v] = s.u; cur.dist[s.v] = s.value; }
+                if (s.v < static_cast<algorithms::graph::vertex>(n)) { cur.parent[s.v] = s.u; cur.dist[s.v] = s.value; }
                 cur.note = QStringLiteral("relax %1 → %2 = %3")
                                .arg(m_nodes[s.u].label, m_nodes[s.v].label).arg(s.value);
                 break;
-            case ga::evt::skip_edge:
+            case algorithms::graph::evt::skip_edge:
                 cur.au = static_cast<int>(s.u); cur.av = static_cast<int>(s.v);
                 cur.note = QStringLiteral("skip %1 → %2").arg(m_nodes[s.u].label, m_nodes[s.v].label);
                 break;
@@ -121,16 +121,16 @@ void VisualizerController::run(const QString& algo, int src) {
     };
 
     if (algo == QStringLiteral("Dijkstra")) {
-        std::vector<ga::vertex> parent;
-        ga::dijkstra(g, static_cast<ga::vertex>(src), &parent, emitStep);
+        std::vector<algorithms::graph::vertex> parent;
+        algorithms::graph::dijkstra(g, static_cast<algorithms::graph::vertex>(src), &parent, emitStep);
     } else if (algo == QStringLiteral("Bellman-Ford")) {
-        std::vector<ga::vertex> parent;
+        std::vector<algorithms::graph::vertex> parent;
         bool okFlag = true;
-        ga::bellman_ford(g, static_cast<ga::vertex>(src), &parent, &okFlag, emitStep);
+        algorithms::graph::bellman_ford(g, static_cast<algorithms::graph::vertex>(src), &parent, &okFlag, emitStep);
     } else if (algo == QStringLiteral("Kruskal") || algo == QStringLiteral("Prim")) {
         const double w = (algo == QStringLiteral("Prim"))
-                             ? ga::prim(g, static_cast<ga::vertex>(src), emitStep)
-                             : ga::kruskal(g, emitStep);
+                             ? algorithms::graph::prim(g, static_cast<algorithms::graph::vertex>(src), emitStep)
+                             : algorithms::graph::kruskal(g, emitStep);
         // Final summary step: the completed MST, its total weight and edge count.
         const int k = static_cast<int>(cur.treeAccum.size());
         const bool forest = (k < n - 1);        // disconnected graph -> spanning forest
@@ -141,9 +141,9 @@ void VisualizerController::run(const QString& algo, int src) {
                        .arg(k).arg(k == 1 ? QStringLiteral("edge") : QStringLiteral("edges"));
         snaps.push_back(cur);
     } else if (algo == QStringLiteral("DFS")) {
-        ga::dfs(g, static_cast<ga::vertex>(src), emitStep);
+        algorithms::graph::dfs(g, static_cast<algorithms::graph::vertex>(src), emitStep);
     } else {
-        ga::bfs(g, static_cast<ga::vertex>(src), emitStep);
+        algorithms::graph::bfs(g, static_cast<algorithms::graph::vertex>(src), emitStep);
     }
     m_runMs = timer.nsecsElapsed() / 1.0e6;   // build + algorithm + fold
 
@@ -199,8 +199,8 @@ QVariantList VisualizerController::treeEdges() const {
     if (m_snaps.empty()) return out;
     const Snap& s = m_snaps[m_cursor];
     for (int v = 0; v < static_cast<int>(s.parent.size()); ++v) {
-        const ga::vertex p = s.parent[v];
-        if (p != ga::nil && p != static_cast<ga::vertex>(v)) {
+        const algorithms::graph::vertex p = s.parent[v];
+        if (p != algorithms::graph::nil && p != static_cast<algorithms::graph::vertex>(v)) {
             QVariantMap m;
             m[QStringLiteral("from")] = static_cast<int>(p);
             m[QStringLiteral("to")] = v;
@@ -233,8 +233,8 @@ QVariantList VisualizerController::edgeStates() const {
     // when undirected so a stored edge matches regardless of its direction.
     std::unordered_set<qint64> tree, path;
     for (int v = 0; v < static_cast<int>(s.parent.size()); ++v) {
-        const ga::vertex p = s.parent[v];
-        if (p != ga::nil && p != static_cast<ga::vertex>(v)) {
+        const algorithms::graph::vertex p = s.parent[v];
+        if (p != algorithms::graph::nil && p != static_cast<algorithms::graph::vertex>(v)) {
             tree.insert(key(static_cast<int>(p), v));
             if (!m_directed) tree.insert(key(v, static_cast<int>(p)));
         }
@@ -307,8 +307,8 @@ void VisualizerController::highlightPathTo(int target) {
         if (v == m_runSrc) { reached = true; break; }
         if (seen[v]) break;                   // guard against a cycle in parents
         seen[v] = true;
-        const ga::vertex p = fin.parent[v];
-        if (p == ga::nil || p == static_cast<ga::vertex>(v)) break;
+        const algorithms::graph::vertex p = fin.parent[v];
+        if (p == algorithms::graph::nil || p == static_cast<algorithms::graph::vertex>(v)) break;
         v = static_cast<int>(p);
     }
 
@@ -344,4 +344,4 @@ void VisualizerController::clearPath() {
     emit pathChanged();
 }
 
-}  // namespace ga::studio
+}  // namespace algorithms::graph::studio

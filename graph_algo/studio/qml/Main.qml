@@ -121,6 +121,7 @@ ApplicationWindow {
         maximized: win._maxed
         win: root; ctl: root.visCtl; graph: root.view2d; graph3d: root.view3d; dialogs: root.dlgs
         onMoveRequested: win.startSystemMove()
+        onResizeRequested: (edges) => win.startSystemResize(edges)
         onMaximizeToggled: win.toggleMaximize()
         onMinimizeRequested: win.showMinimized()
         onCloseRequested: win.close()

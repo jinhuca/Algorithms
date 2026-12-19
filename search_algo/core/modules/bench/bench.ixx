@@ -1,6 +1,6 @@
 module;
 
-// se::bench — a tiny timing harness + op-counters for benchmarking searches, the
+// algorithms::search::bench — a tiny timing harness + op-counters for benchmarking searches, the
 // search-studio analogue of sa::bench.
 //
 // time_it() runs a callable `warmup` times (untimed) then `runs` times (timed) and
@@ -8,15 +8,15 @@ module;
 // compiler from eliding a result that is otherwise unused — crucial here, since a
 // search that merely returns an index is trivially dead-code-eliminated otherwise.
 //
-// IMPORTANT: a timed run must call the search WITHOUT a tracer (the default se::ignore)
+// IMPORTANT: a timed run must call the search WITHOUT a tracer (the default algorithms::search::ignore)
 // — recording steps would dominate the measurement. The counting tracer here is for a
 // SEPARATE, untimed run only, to tally probes / window updates.
-export module se.bench;
+export module algorithms.search.bench;
 
 import std;
-import se.trace;
+import algorithms.search.trace;
 
-export namespace se {
+export namespace algorithms::search {
   namespace bench {
     // Keep `value` observably "used" so the optimizer can't delete the work that
     // produced it (Google-Benchmark's trick). Call it on each iteration's result.
@@ -104,4 +104,4 @@ export namespace se {
       };
     }
   }  // namespace bench
-}  // namespace se
+}  // namespace algorithms::search

@@ -18,42 +18,42 @@
 #include <sa/advanced_sorts/radix.hpp>
 #include <sa/advanced_sorts/shell.hpp>
 
-namespace sa::studio {
+namespace algorithms::sort::studio {
 
 namespace {
     std::vector<double> buildArray(const QString& dist, int n, quint64 seed) {
         const std::size_t sz = static_cast<std::size_t>(n < 1 ? 1 : n);
-        if (dist == QStringLiteral("Sorted"))        return sa::gen::sorted(sz);
-        if (dist == QStringLiteral("Reversed"))      return sa::gen::reversed(sz);
-        if (dist == QStringLiteral("Nearly sorted")) return sa::gen::nearly_sorted(sz, 0, seed);
-        if (dist == QStringLiteral("Few unique"))    return sa::gen::few_unique(sz, 5, seed);
-        if (dist == QStringLiteral("Gaussian"))      return sa::gen::gaussian(sz, seed);
-        return sa::gen::random(sz, seed);
+        if (dist == QStringLiteral("Sorted"))        return algorithms::sort::gen::sorted(sz);
+        if (dist == QStringLiteral("Reversed"))      return algorithms::sort::gen::reversed(sz);
+        if (dist == QStringLiteral("Nearly sorted")) return algorithms::sort::gen::nearly_sorted(sz, 0, seed);
+        if (dist == QStringLiteral("Few unique"))    return algorithms::sort::gen::few_unique(sz, 5, seed);
+        if (dist == QStringLiteral("Gaussian"))      return algorithms::sort::gen::gaussian(sz, seed);
+        return algorithms::sort::gen::random(sz, seed);
     }
 
-    std::vector<sa::step> recordTrace(const QString& algo, const std::vector<double>& initial) {
+    std::vector<algorithms::sort::step> recordTrace(const QString& algo, const std::vector<double>& initial) {
         std::vector<double> v = initial;
-        std::vector<sa::step> steps;
+        std::vector<algorithms::sort::step> steps;
         steps.reserve(v.size() * 4);
-        auto rec = sa::tracer([&steps](const sa::step& s) { steps.push_back(s); });
-        if (algo == QStringLiteral("Selection"))      sa::selection_sort(v, sa::less{}, rec);
-        else if (algo == QStringLiteral("Insertion")) sa::insertion_sort(v, sa::less{}, rec);
-        else if (algo == QStringLiteral("Cocktail"))  sa::cocktail_sort(v, sa::less{}, rec);
-        else if (algo == QStringLiteral("Cycle"))     sa::cycle_sort(v, sa::less{}, rec);
-        else if (algo == QStringLiteral("Merge"))     sa::merge_sort(v, sa::less{}, rec);
-        else if (algo == QStringLiteral("Quick"))     sa::quick_sort(v, sa::less{}, rec);
-        else if (algo == QStringLiteral("Heap"))      sa::heap_sort(v, sa::less{}, rec);
-        else if (algo == QStringLiteral("Shell"))     sa::shell_sort(v, sa::less{}, rec);
-        else if (algo == QStringLiteral("Radix"))     sa::radix_sort(v, rec);
-        else if (algo == QStringLiteral("Counting"))  sa::counting_sort(v, rec);
-        else if (algo == QStringLiteral("Bucket"))    sa::bucket_sort(v, rec);
-        else                                          sa::bubble_sort(v, sa::less{}, rec);
+        auto rec = algorithms::sort::tracer([&steps](const algorithms::sort::step& s) { steps.push_back(s); });
+        if (algo == QStringLiteral("Selection"))      algorithms::sort::selection_sort(v, algorithms::sort::less{}, rec);
+        else if (algo == QStringLiteral("Insertion")) algorithms::sort::insertion_sort(v, algorithms::sort::less{}, rec);
+        else if (algo == QStringLiteral("Cocktail"))  algorithms::sort::cocktail_sort(v, algorithms::sort::less{}, rec);
+        else if (algo == QStringLiteral("Cycle"))     algorithms::sort::cycle_sort(v, algorithms::sort::less{}, rec);
+        else if (algo == QStringLiteral("Merge"))     algorithms::sort::merge_sort(v, algorithms::sort::less{}, rec);
+        else if (algo == QStringLiteral("Quick"))     algorithms::sort::quick_sort(v, algorithms::sort::less{}, rec);
+        else if (algo == QStringLiteral("Heap"))      algorithms::sort::heap_sort(v, algorithms::sort::less{}, rec);
+        else if (algo == QStringLiteral("Shell"))     algorithms::sort::shell_sort(v, algorithms::sort::less{}, rec);
+        else if (algo == QStringLiteral("Radix"))     algorithms::sort::radix_sort(v, rec);
+        else if (algo == QStringLiteral("Counting"))  algorithms::sort::counting_sort(v, rec);
+        else if (algo == QStringLiteral("Bucket"))    algorithms::sort::bucket_sort(v, rec);
+        else                                          algorithms::sort::bubble_sort(v, algorithms::sort::less{}, rec);
         return steps;
     }
 }  // namespace
 
 // ---- RaceLane --------------------------------------------------------------
-RaceLane::RaceLane(QString name, std::vector<double> initial, std::vector<sa::step> steps,
+RaceLane::RaceLane(QString name, std::vector<double> initial, std::vector<algorithms::sort::step> steps,
                    QObject* parent)
     : QObject(parent), m_name(std::move(name)), m_initial(std::move(initial)),
       m_steps(std::move(steps)) {
@@ -75,12 +75,12 @@ void RaceLane::reset() {
 bool RaceLane::advance() {
     if (m_done || m_cursor + 1 >= static_cast<int>(m_steps.size())) return false;
     ++m_cursor;
-    const sa::step& s = m_steps[static_cast<std::size_t>(m_cursor)];
-    if (s.kind == sa::evt::swap && s.i < m_current.size() && s.j < m_current.size())
+    const algorithms::sort::step& s = m_steps[static_cast<std::size_t>(m_cursor)];
+    if (s.kind == algorithms::sort::evt::swap && s.i < m_current.size() && s.j < m_current.size())
         std::swap(m_current[s.i], m_current[s.j]);
-    else if (s.kind == sa::evt::overwrite && s.i < m_current.size())
+    else if (s.kind == algorithms::sort::evt::overwrite && s.i < m_current.size())
         m_current[s.i] = s.value;
-    else if (s.kind == sa::evt::mark_sorted && s.i < static_cast<sa::index>(m_sorted.size()))
+    else if (s.kind == algorithms::sort::evt::mark_sorted && s.i < static_cast<algorithms::sort::index>(m_sorted.size()))
         m_sorted[static_cast<int>(s.i)] = 1;
     render();
     const bool justFinished = (m_cursor + 1 >= static_cast<int>(m_steps.size()));
@@ -98,16 +98,16 @@ void RaceLane::render() {
     for (int i = 0; i < n; ++i) if (m_sorted[i]) states[i] = BarModel::Sorted;
 
     if (m_cursor >= 0 && m_cursor < static_cast<int>(m_steps.size())) {
-        const sa::step& s = m_steps[static_cast<std::size_t>(m_cursor)];
-        auto mark = [&](sa::index idx, int st) {
-            if (idx < static_cast<sa::index>(n)) states[static_cast<int>(idx)] = st;
+        const algorithms::sort::step& s = m_steps[static_cast<std::size_t>(m_cursor)];
+        auto mark = [&](algorithms::sort::index idx, int st) {
+            if (idx < static_cast<algorithms::sort::index>(n)) states[static_cast<int>(idx)] = st;
         };
         switch (s.kind) {
-            case sa::evt::compare:   mark(s.i, BarModel::Comparing); mark(s.j, BarModel::Comparing); break;
-            case sa::evt::swap:      mark(s.i, BarModel::Swapping); mark(s.j, BarModel::Swapping); break;
-            case sa::evt::overwrite: mark(s.i, BarModel::Swapping); break;
-            case sa::evt::cursor:
-            case sa::evt::read:      mark(s.i, BarModel::Cursor); break;
+            case algorithms::sort::evt::compare:   mark(s.i, BarModel::Comparing); mark(s.j, BarModel::Comparing); break;
+            case algorithms::sort::evt::swap:      mark(s.i, BarModel::Swapping); mark(s.j, BarModel::Swapping); break;
+            case algorithms::sort::evt::overwrite: mark(s.i, BarModel::Swapping); break;
+            case algorithms::sort::evt::cursor:
+            case algorithms::sort::evt::read:      mark(s.i, BarModel::Cursor); break;
             default: break;
         }
     }
@@ -150,4 +150,4 @@ void RaceController::resetAll() {
     emit finishedChanged();
 }
 
-}  // namespace sa::studio
+}  // namespace algorithms::sort::studio

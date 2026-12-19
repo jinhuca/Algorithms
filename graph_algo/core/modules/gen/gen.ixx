@@ -1,19 +1,19 @@
 module;
 
-// ga::gen — synthetic graph generators for benchmarking (Qt-free).
+// algorithms::graph::gen — synthetic graph generators for benchmarking (Qt-free).
 //
 // Every generator is deterministic for a fixed seed, so benchmark runs are
-// reproducible and comparable across machines. They build ga::graph<W> only and
+// reproducible and comparable across machines. They build algorithms::graph::graph<W> only and
 // emit no trace — generation is the setup, not the thing being measured.
 //
 // Weights: pass wmin == wmax (the default, 1) for an unweighted graph, or a
 // range [wmin, wmax] for uniform random weights (for Dijkstra / MST workloads).
-export module ga.gen;
+export module algorithms.graph.gen;
 import std;
 
-import ga.graph;
+import algorithms.graph.graph;
 
-export namespace ga {
+export namespace algorithms::graph {
 namespace gen {
 
   using rng_t = std::mt19937_64;
@@ -125,4 +125,4 @@ namespace gen {
   }
 
 }  // namespace gen
-}  // namespace ga
+}  // namespace algorithms::graph

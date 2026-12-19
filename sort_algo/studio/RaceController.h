@@ -13,7 +13,7 @@
 
 #include "VisualizerController.h"   // reuse BarModel
 
-namespace sa::studio {
+namespace algorithms::sort::studio {
 
 // One racing lane: an algorithm's recorded trace replayed on its own copy of the
 // shared array, into its own BarModel. Lanes all step forward in lockstep (one trace
@@ -29,7 +29,7 @@ class RaceLane : public QObject {
     Q_PROPERTY(int rank READ rank NOTIFY changed)              // finishing place (1 = first), 0 until done
 
 public:
-    RaceLane(QString name, std::vector<double> initial, std::vector<sa::step> steps,
+    RaceLane(QString name, std::vector<double> initial, std::vector<algorithms::sort::step> steps,
              QObject* parent = nullptr);
 
     QString name() const { return m_name; }
@@ -53,7 +53,7 @@ private:
     QString m_name;
     BarModel m_bars;
     std::vector<double> m_initial, m_current;
-    std::vector<sa::step> m_steps;
+    std::vector<algorithms::sort::step> m_steps;
     QVector<int> m_sorted;        // 1 where a position is finalised
     double m_max = 1.0;
     int m_cursor = -1;
@@ -109,4 +109,4 @@ private:
     int m_size = 0;
 };
 
-}  // namespace sa::studio
+}  // namespace algorithms::sort::studio

@@ -6,13 +6,13 @@ module;
 // when a pass makes no swaps. Emits compare / swap steps and marks each settled tail
 // position, so a visualizer can animate the classic bubbling.
 
-export module sa.simple_sorts.bubble;
+export module algorithms.sort.simple_sorts.bubble;
 
 import std;
-import sa.seq;
-import sa.trace;
+import algorithms.sort.seq;
+import algorithms.sort.trace;
 
-export namespace sa {
+export namespace algorithms::sort {
   template <typename R, typename Compare = less>
     requires sortable<R, Compare>
   void bubble_sort(R& data, Compare cmp = {}, const tracer& trace = ignore) {
@@ -34,4 +34,4 @@ export namespace sa {
     }
     if(n > 0) trace({.kind = evt::mark_sorted, .i = 0, .line = 4});
   }
-}  // namespace sa
+}  // namespace algorithms::sort

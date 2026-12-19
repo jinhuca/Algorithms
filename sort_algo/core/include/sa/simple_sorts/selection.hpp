@@ -44,7 +44,7 @@
 #include "../seq/seq.hpp"
 #include "../seq/trace.hpp"
 
-namespace sa {
+namespace algorithms::sort {
   template <typename R, typename Compare = less>
     requires sortable<R, Compare>
   void selection_sort(R& data, Compare cmp = {}, const tracer& trace = ignore) {
@@ -65,4 +65,4 @@ namespace sa {
     }
     if(n > 0) trace({.kind = evt::mark_sorted, .i = n - 1, .line = 5});
   }
-}  // namespace sa
+}  // namespace algorithms::sort

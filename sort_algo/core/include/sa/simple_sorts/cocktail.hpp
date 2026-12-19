@@ -44,7 +44,7 @@
 #include "../seq/seq.hpp"
 #include "../seq/trace.hpp"
 
-namespace sa {
+namespace algorithms::sort {
   template <typename R, typename Compare = less>
     requires sortable<R, Compare>
   void cocktail_sort(R& data, Compare cmp = {}, const tracer& trace = ignore) {
@@ -86,4 +86,4 @@ namespace sa {
     }
     for(std::size_t k = lo; k <= hi && hi < n; ++k) trace({.kind = evt::mark_sorted, .i = k, .line = 0});
   }
-}  // namespace sa
+}  // namespace algorithms::sort

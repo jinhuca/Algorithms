@@ -1,6 +1,6 @@
 module;
 
-// se::trace — the instrumentation hook that connects the search algorithms to a
+// algorithms::search::trace — the instrumentation hook that connects the search algorithms to a
 // visualizer, mirroring sa::trace / ga::trace.
 //
 // Every algorithm takes an optional `tracer` callback and emits a `step` at each
@@ -12,12 +12,12 @@ module;
 // `step` is intentionally element-agnostic: it carries plain positions (indices) plus
 // a double `value` used only to show the probed element's height. So a single tracer
 // type serves every search.
-export module se.trace;
+export module algorithms.search.trace;
 
 import std;
-import se.seq;
+import algorithms.search.seq;
 
-export namespace se {
+export namespace algorithms::search {
   enum class evt {
     probe,          // examining a[i] — comparing a[i] against the target
     lo_bound,       // the search window's lower bound moved to i (sorted searches)
@@ -52,4 +52,4 @@ export namespace se {
     if constexpr(std::is_arithmetic_v<T>) return static_cast<double>(x);
     else return 0.0;
   }
-}  // namespace se
+}  // namespace algorithms::search

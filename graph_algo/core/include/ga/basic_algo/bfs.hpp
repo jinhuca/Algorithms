@@ -44,7 +44,7 @@
 #include "../graph/graph.hpp"
 #include "../graph/trace.hpp"
 
-namespace ga {
+namespace algorithms::graph {
   template <graph_like G>
   std::vector<vertex> bfs(const G& g, vertex src, const tracer& trace = ignore) {
     std::vector<vertex> parent(g.order(), nil);
@@ -78,4 +78,4 @@ namespace ga {
     }
     return parent;
   }
-}  // namespace ga
+}  // namespace algorithms::graph

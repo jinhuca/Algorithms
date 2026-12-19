@@ -1,6 +1,6 @@
 module;
 
-// se::gen — synthetic array generators + target pickers for benchmarking + demos
+// algorithms::search::gen — synthetic array generators + target pickers for benchmarking + demos
 // (Qt-free), the search-studio analogue of sa::gen. Every generator is deterministic
 // for a fixed seed, so benchmark runs are reproducible and comparable across machines.
 //
@@ -10,10 +10,10 @@ module;
 // picks an element actually in the array at a chosen fraction (for best/worst position
 // studies), and missing_target() returns a value guaranteed absent, which forces a
 // search to its full depth.
-export module se.gen;
+export module algorithms.search.gen;
 import std;
 
-export namespace se {
+export namespace algorithms::search {
   namespace gen {
     using rng_t = std::mt19937_64;
 
@@ -105,4 +105,4 @@ export namespace se {
       return *std::max_element(v.begin(), v.end()) + 1.0;
     }
   }  // namespace gen
-}  // namespace se
+}  // namespace algorithms::search

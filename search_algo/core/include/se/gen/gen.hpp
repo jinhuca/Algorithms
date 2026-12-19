@@ -13,7 +13,7 @@
 #  error "se core requires a C++20 compiler (GCC >= 11)."
 #endif
 
-// se::gen — synthetic array generators + target pickers for benchmarking + demos
+// algorithms::search::gen — synthetic array generators + target pickers for benchmarking + demos
 // (Qt-free), the search-studio analogue of sa::gen. Every generator is deterministic
 // for a fixed seed, so benchmark runs are reproducible and comparable across machines.
 //
@@ -46,7 +46,7 @@
 #include <utility>
 #include <vector>
 
-namespace se {
+namespace algorithms::search {
   namespace gen {
     using rng_t = std::mt19937_64;
 
@@ -138,4 +138,4 @@ namespace se {
       return *std::max_element(v.begin(), v.end()) + 1.0;
     }
   }  // namespace gen
-}  // namespace se
+}  // namespace algorithms::search

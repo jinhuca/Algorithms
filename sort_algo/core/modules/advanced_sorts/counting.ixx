@@ -9,13 +9,13 @@ module;
 // there are few distinct keys (the "few unique" workload). Emits a `read` as it tallies
 // each element and an `overwrite` as it writes the sorted output. Ascending only.
 
-export module sa.advanced_sorts.counting;
+export module algorithms.sort.advanced_sorts.counting;
 
 import std;
-import sa.seq;
-import sa.trace;
+import algorithms.sort.seq;
+import algorithms.sort.trace;
 
-export namespace sa {
+export namespace algorithms::sort {
   template <counting_sortable R>
   void counting_sort(R& data, const tracer& trace = ignore) {
     using T = std::ranges::range_value_t<R>;
@@ -38,4 +38,4 @@ export namespace sa {
       }
     trace({.kind = evt::mark_sorted, .i = 0, .line = 1});
   }
-}  // namespace sa
+}  // namespace algorithms::sort

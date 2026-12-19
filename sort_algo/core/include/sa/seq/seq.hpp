@@ -13,19 +13,19 @@
 #  error "sa core requires a C++20 compiler (GCC >= 11)."
 #endif
 
-// sa::seq — the sequence foundation for the sort core.
+// algorithms::sort::seq — the sequence foundation for the sort core.
 //
 // Sorting works on a 1-D sequence of elements. Unlike a graph, the data structure
 // is just a contiguous, index-addressable range (a std::vector<T> in practice), so
 // this module carries only the small shared vocabulary every sort needs:
 //
-//   * sa::index / sa::nil — a position in the sequence (0..size-1), mirroring
+//   * algorithms::sort::index / algorithms::sort::nil — a position in the sequence (0..size-1), mirroring
 //     ga::vertex / ga::nil in the graph core.
-//   * sa::sortable<R, Compare> — the C++20 concept constraining the COMPARISON sorts:
+//   * algorithms::sort::sortable<R, Compare> — the C++20 concept constraining the COMPARISON sorts:
 //     a mutable random-access range whose iterator is std::sortable under Compare.
 //     counting_sortable / arithmetically_sortable constrain the non-comparison sorts.
 //     This is the "concept for generic programming" the spec asks for.
-//   * sa::less            — the default comparator, so every comparison sort is generic
+//   * algorithms::sort::less            — the default comparator, so every comparison sort is generic
 //     over an arbitrary strict-weak-ordering Compare.
 //
 // Presentation data — bar colours, positions, the chosen palette — deliberately
@@ -55,7 +55,7 @@
 #include <utility>
 #include <vector>
 
-namespace sa {
+namespace algorithms::sort {
 
   using index = std::size_t;
   inline constexpr index nil = static_cast<index>(-1);   // "no position"
@@ -68,11 +68,11 @@ namespace sa {
   // type E. That is the ENTIRE element requirement for a comparison sort — the elements
   // need NOT be std::totally_ordered themselves; a custom Compare (std::greater, a
   // projection, a type with no operator<) is enough. The default case — relying on
-  // operator< via sa::less — is `orderable`.
+  // operator< via algorithms::sort::less — is `orderable`.
   template <typename Compare, typename E>
   concept comparator_for = std::strict_weak_order<const Compare&, const E&, const E&>;
 
-  // An element orderable by the default comparator (operator< via sa::less).
+  // An element orderable by the default comparator (operator< via algorithms::sort::less).
   template <typename E>
   concept orderable = comparator_for<less, E>;
 
@@ -101,4 +101,4 @@ namespace sa {
     std::ranges::random_access_range<R> &&
     std::is_arithmetic_v<std::ranges::range_value_t<R>>;
 
-}  // namespace sa
+}  // namespace algorithms::sort

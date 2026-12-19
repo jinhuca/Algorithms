@@ -27,13 +27,13 @@
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
-    <ConfigurationType>Application</ConfigurationType>
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
-    <ConfigurationType>Application</ConfigurationType>
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
     <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
@@ -51,31 +51,25 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <ScanSourceForModuleDependencies>true</ScanSourceForModuleDependencies>
-      <PreprocessorDefinitions Condition="'$(Configuration)'=='Debug'">_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <PreprocessorDefinitions Condition="'$(Configuration)'=='Release'">NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <BuildStlModules Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</BuildStlModules>
+      <BuildStlModules>true</BuildStlModules>
+      <AdditionalIncludeDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <!-- _DEBUG/_MT/_DLL come implicitly from the debug runtime (/MDd), matching how the
+           module and std .ifc files are built; defining _DEBUG explicitly here would make
+           this importer's command line differ from theirs and trip C5050 on every import. -->
+      <PreprocessorDefinitions>_WINDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
+      <AdditionalLibraryDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="test_modules.cpp" />
   </ItemGroup>
-  <!-- The test imports modules from every library project. -->
+  <!-- The test imports every graph module from the single graph.graphs library. -->
   <ItemGroup>
-    <ProjectReference Include="..\graph\graph.vcxproj">
-      <Project>{43595136-dd95-4096-9595-93a0321717eb}</Project>
-    </ProjectReference>
-    <ProjectReference Include="..\basic_algo\basic_algo.vcxproj">
-      <Project>{9f3ceeb9-cadf-4d3e-8852-c3e598deef21}</Project>
-    </ProjectReference>
-    <ProjectReference Include="..\short_paths\short_paths.vcxproj">
-      <Project>{c9a887e6-e323-4e7d-9466-9511528f99c3}</Project>
-    </ProjectReference>
-    <ProjectReference Include="..\mst\mst.vcxproj">
-      <Project>{d46a80b4-c525-4357-98d7-6dcf3e4dbce8}</Project>
+    <ProjectReference Include="..\graph.graphs.vcxproj">
+      <Project>{E61060E1-24A6-476B-A34C-2FD4EBCF39AA}</Project>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

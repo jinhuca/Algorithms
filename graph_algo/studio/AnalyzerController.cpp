@@ -30,7 +30,7 @@
 #  include <windows.h>
 #endif
 
-namespace ga::studio {
+namespace algorithms::graph::studio {
 
 AnalyzerController::AnalyzerController(QObject* parent) : QObject(parent) {
     // Coalesce chart updates: a dirty flag armed per cell is flushed at most ~8×/sec.
@@ -75,23 +75,23 @@ AnalyzerController::~AnalyzerController() {
     if (m_worker.joinable()) m_worker.join();
 }
 
-ga::graph<double> AnalyzerController::buildGraph(const QString& family, int n, bool directed,
+algorithms::graph::graph<double> AnalyzerController::buildGraph(const QString& family, int n, bool directed,
                                                  bool weighted, int avgDegree, quint64 seed,
                                                  int& nOut, int& mOut) {
     const double wlo = 1.0, whi = weighted ? 10.0 : 1.0;
     const std::size_t N = n > 0 ? static_cast<std::size_t>(n) : 0;
-    ga::graph<double> g;
+    algorithms::graph::graph<double> g;
     if (family == QStringLiteral("grid")) {
         const std::size_t side = std::max<std::size_t>(1, static_cast<std::size_t>(std::lround(std::sqrt(static_cast<double>(N)))));
-        g = ga::gen::grid<double>(side, side, wlo, whi, seed);
+        g = algorithms::graph::gen::grid<double>(side, side, wlo, whi, seed);
     } else if (family == QStringLiteral("complete")) {
-        g = ga::gen::complete<double>(N, directed, wlo, whi, seed);
+        g = algorithms::graph::gen::complete<double>(N, directed, wlo, whi, seed);
     } else if (family == QStringLiteral("scale-free")) {
         const std::size_t m = std::max(1, avgDegree / 2);
-        g = ga::gen::scale_free<double>(N, m, seed, wlo, whi);
+        g = algorithms::graph::gen::scale_free<double>(N, m, seed, wlo, whi);
     } else {  // "random" (Erdős–Rényi)
         const std::size_t m = static_cast<std::size_t>(static_cast<long long>(N) * avgDegree / 2);
-        g = ga::gen::random_gnm<double>(N, m, directed, seed, wlo, whi);
+        g = algorithms::graph::gen::random_gnm<double>(N, m, directed, seed, wlo, whi);
     }
     nOut = static_cast<int>(g.order());
     mOut = static_cast<int>(g.size());
@@ -116,7 +116,7 @@ double AnalyzerController::estimatedGraphBytes(const QString& family, int n,
         const double m = std::min(N * deg / 2.0, maxE);
         entries = (directed ? 1.0 : 2.0) * m;
     }
-    return entries * static_cast<double>(sizeof(ga::edge<double>));
+    return entries * static_cast<double>(sizeof(algorithms::graph::edge<double>));
 }
 
 static QString humanBytes(double n) {
@@ -126,34 +126,34 @@ static QString humanBytes(double n) {
     return QStringLiteral("%1 GB").arg(n / (1024.0 * 1024.0 * 1024.0), 0, 'f', 1);
 }
 
-void AnalyzerController::runAlgo(const QString& algo, const ga::graph<double>& g,
-                                 ga::vertex src, const ga::tracer& tr) {
+void AnalyzerController::runAlgo(const QString& algo, const algorithms::graph::graph<double>& g,
+                                 algorithms::graph::vertex src, const algorithms::graph::tracer& tr) {
     if (g.order() == 0) return;
     if (algo == QStringLiteral("Dijkstra")) {
-        std::vector<ga::vertex> parent;
-        auto d = ga::dijkstra(g, src, &parent, tr);
-        ga::bench::do_not_optimize(d);
+        std::vector<algorithms::graph::vertex> parent;
+        auto d = algorithms::graph::dijkstra(g, src, &parent, tr);
+        algorithms::graph::bench::do_not_optimize(d);
     } else if (algo == QStringLiteral("Bellman-Ford")) {
-        std::vector<ga::vertex> parent;
+        std::vector<algorithms::graph::vertex> parent;
         bool ok = true;
-        auto d = ga::bellman_ford(g, src, &parent, &ok, tr);
-        ga::bench::do_not_optimize(d);
+        auto d = algorithms::graph::bellman_ford(g, src, &parent, &ok, tr);
+        algorithms::graph::bench::do_not_optimize(d);
     } else if (algo == QStringLiteral("Kruskal")) {
-        auto w = ga::kruskal(g, tr);
-        ga::bench::do_not_optimize(w);
+        auto w = algorithms::graph::kruskal(g, tr);
+        algorithms::graph::bench::do_not_optimize(w);
     } else if (algo == QStringLiteral("Prim")) {
-        auto w = ga::prim(g, src, tr);
-        ga::bench::do_not_optimize(w);
+        auto w = algorithms::graph::prim(g, src, tr);
+        algorithms::graph::bench::do_not_optimize(w);
     } else if (algo == QStringLiteral("DFS")) {
-        auto p = ga::dfs(g, src, tr);
-        ga::bench::do_not_optimize(p);
+        auto p = algorithms::graph::dfs(g, src, tr);
+        algorithms::graph::bench::do_not_optimize(p);
     } else {  // BFS
-        auto p = ga::bfs(g, src, tr);
-        ga::bench::do_not_optimize(p);
+        auto p = algorithms::graph::bfs(g, src, tr);
+        algorithms::graph::bench::do_not_optimize(p);
     }
 }
 
-ga::vertex AnalyzerController::pickSource(const ga::graph<double>& g) {
+algorithms::graph::vertex AnalyzerController::pickSource(const algorithms::graph::graph<double>& g) {
     const std::size_t n = g.order();
     if (n == 0) return 0;
 
@@ -166,7 +166,7 @@ ga::vertex AnalyzerController::pickSource(const ga::graph<double>& g) {
         return x;
     };
     for (std::size_t u = 0; u < n; ++u)
-        for (const auto& e : g.out(static_cast<ga::vertex>(u))) {
+        for (const auto& e : g.out(static_cast<algorithms::graph::vertex>(u))) {
             std::size_t a = find(u), b = find(e.to);
             if (a == b) continue;
             if (sz[a] < sz[b]) std::swap(a, b);
@@ -180,7 +180,7 @@ ga::vertex AnalyzerController::pickSource(const ga::graph<double>& g) {
         const std::size_t r = find(i);
         if (sz[r] > bestSz) { bestSz = sz[r]; best = r; }
     }
-    return static_cast<ga::vertex>(best);
+    return static_cast<algorithms::graph::vertex>(best);
 }
 
 void AnalyzerController::run(const QVariantMap& config) {
@@ -273,18 +273,18 @@ void AnalyzerController::run(const QVariantMap& config) {
             }, Qt::QueuedConnection);
 
             int nUsed = 0, mUsed = 0;
-            const ga::graph<double> g = buildGraph(family, n, directed, weighted, avgDegree, seed, nUsed, mUsed);
+            const algorithms::graph::graph<double> g = buildGraph(family, n, directed, weighted, avgDegree, seed, nUsed, mUsed);
             // Source in the largest connected component, so a single-source traversal
             // measures a representative portion when the graph is disconnected.
-            const ga::vertex src = pickSource(g);
+            const algorithms::graph::vertex src = pickSource(g);
 
             // Graph adjacency footprint (exact, from the realized graph) — depends on
             // the graph only, so compute it once and reuse for every algorithm's row.
             std::size_t entries = 0;
             for (std::size_t v = 0; v < g.order(); ++v) entries += g.degree(v);
             const double graphBytes =
-                static_cast<double>(entries) * static_cast<double>(sizeof(ga::edge<double>)) +
-                static_cast<double>(g.order()) * static_cast<double>(sizeof(std::vector<ga::edge<double>>));
+                static_cast<double>(entries) * static_cast<double>(sizeof(algorithms::graph::edge<double>)) +
+                static_cast<double>(g.order()) * static_cast<double>(sizeof(std::vector<algorithms::graph::edge<double>>));
 
             for (const QString& algo : algos) {
                 if (m_cancel.load()) break;
@@ -300,12 +300,12 @@ void AnalyzerController::run(const QVariantMap& config) {
                 // run. NB: GetThreadTimes has ~10–16 ms granularity, so cpuMs can
                 // quantise or read 0 for sub-millisecond algorithms; cpuPct still
                 // reads true where it matters (a swapping run shows wall ≫ cpu).
-                ga::bench::result r{};
+                algorithms::graph::bench::result r{};
                 double cpuMs = -1.0, cpuPct = -1.0;
                 if (g.order() > 0) {
                     const quint64 cpu0 = threadCpuTimeNs();
                     const auto wall0 = std::chrono::steady_clock::now();
-                    r = ga::bench::time_it([&]() { runAlgo(algo, g, src); }, reps, warmup);
+                    r = algorithms::graph::bench::time_it([&]() { runAlgo(algo, g, src); }, reps, warmup);
                     const auto wall1 = std::chrono::steady_clock::now();
                     const quint64 cpu1 = threadCpuTimeNs();
                     const quint64 cpuNs = cpu1 >= cpu0 ? cpu1 - cpu0 : 0;
@@ -318,8 +318,8 @@ void AnalyzerController::run(const QVariantMap& config) {
 
                 qulonglong ops = 0;
                 if (countOps && g.order() > 0) {
-                    ga::bench::counters c;
-                    runAlgo(algo, g, src, ga::bench::count_into(c));
+                    algorithms::graph::bench::counters c;
+                    runAlgo(algo, g, src, algorithms::graph::bench::count_into(c));
                     ops = static_cast<qulonglong>(c.total);
                 }
 
@@ -328,10 +328,10 @@ void AnalyzerController::run(const QVariantMap& config) {
                 // timings nor the op counts).
                 qulonglong peakBytes = 0;
                 if (g.order() > 0) {
-                    ga::bench::mem::start();
+                    algorithms::graph::bench::mem::start();
                     runAlgo(algo, g, src);
-                    ga::bench::mem::stop();
-                    peakBytes = static_cast<qulonglong>(ga::bench::mem::peak_bytes());
+                    algorithms::graph::bench::mem::stop();
+                    peakBytes = static_cast<qulonglong>(algorithms::graph::bench::mem::peak_bytes());
                 }
 
                 QVariantMap row;
@@ -450,4 +450,4 @@ bool AnalyzerController::exportCsv(const QUrl& url) const {
     return true;
 }
 
-}  // namespace ga::studio
+}  // namespace algorithms::graph::studio

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{87F7DE76-781B-4BC7-B2D1-BD19332452E3}</ProjectGuid>
+    <RootNamespace>sortsorts</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType><UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset><CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType><UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset><WholeProgramOptimization>true</WholeProgramOptimization><CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel><SDLCheck>true</SDLCheck><ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard><ScanSourceForModuleDependencies>true</ScanSourceForModuleDependencies>
+      <BuildStlModules>true</BuildStlModules>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <!-- One library for the whole sort core. The .ixx stay in their per-family subdirs (so the
+       generated header twins keep their <sa/<family>/...> paths); the module scanner orders
+       the intra-project imports (seq/trace <- the sort families, gen, bench), so no refs. -->
+  <ItemGroup>
+    <ClCompile Include="seq\seq.ixx" />
+    <ClCompile Include="seq\trace.ixx" />
+    <ClCompile Include="gen\gen.ixx" />
+    <ClCompile Include="bench\bench.ixx" />
+    <ClCompile Include="simple_sorts\bubble.ixx" />
+    <ClCompile Include="simple_sorts\selection.ixx" />
+    <ClCompile Include="simple_sorts\insertion.ixx" />
+    <ClCompile Include="simple_sorts\cocktail.ixx" />
+    <ClCompile Include="simple_sorts\cycle.ixx" />
+    <ClCompile Include="efficient_sorts\merge.ixx" />
+    <ClCompile Include="efficient_sorts\quick.ixx" />
+    <ClCompile Include="efficient_sorts\heap.ixx" />
+    <ClCompile Include="advanced_sorts\shell.ixx" />
+    <ClCompile Include="advanced_sorts\radix.ixx" />
+    <ClCompile Include="advanced_sorts\counting.ixx" />
+    <ClCompile Include="advanced_sorts\bucket.ixx" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
